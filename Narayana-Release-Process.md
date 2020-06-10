@@ -12,7 +12,15 @@ For the release would be successful your environment has to satisfy several prec
 
 ## Release Narayana *master* branch
 
-### Preconditions before starting the shell script
+### Prerequisite before launching the release
+
+* ensure the [Narayana CI job](http://narayanaci1.eng.hst.ams2.redhat.com/job/narayana/) runs without any issue 
+* create a new [WildFly issue](https://issues.redhat.com) which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-13494). Remember the number of the created issue.
+  - Select a 'Fix Version/s' and Priority (if appropriate).
+  - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
+* inform in advance the team at the mailing list `jbossts@jboss.org` that you are going to create a new release
+
+### Prerequisite before starting the shell script
 
 * ensure you are using JDK8 (check `$JAVA_HOME` and `java -version`)
 * ensure you have permissions to push to Narayana artifacts to [https://repository.jboss.org/nexus](https://repository.jboss.org/nexus)
@@ -49,23 +57,26 @@ For the release would be successful your environment has to satisfy several prec
 
 * be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm) (plus you need a permission to do that push)
 * be sure to have a running docker daemon (you may use `systemctl start docker`)
-* create a new [WildFly issue](https://issues.redhat.com) which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-13494). Remember the number of the created issue.
 
-### Launch the release
+### Launch the release script
 
-Go to the place where Narayana repository resides 
-
-```
-export NARAYANA_SRC=$PWD/narayana-release
-cd $NARAYANA_SRC
-```
-
-Run the script 
+Go to the place where Narayana repository resides and run the script 
 
 ```
+# cd $PWD/narayana-release
 ./narayana-release-process.sh 5.10.6.Final 5.10.7.Final WFLY-XXXX
 ```
 
 * `5.10.6.Final` is the release to be done (aka. the most probably the `pom.xml` is currently at version `5.10.6.Final-SNAPSHOT`)
 * there will be injected version `5.10.7.Final-SNAPSHOT` to all `pom.xml` files (as the new version for local builds from the `master` branch)
 * `WFLY-XXXX` is the number of the issue created 
+
+### Post release actions
+
+* Manage versions of the issues at https://issues.redhat.com
+  - change the fixed version `5.next` to the released version. Then create a new version named `5.next` again. All can be managed at [https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions](https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions)
+  - change `Resolved` issues which were part of the release to `Closed` (check the `Fixed Version` is one that you've just released)
+  - this can be done by Jira bulk operation over some search (e.g. over filter _[JBTM 5.next Resolved](https://issues.redhat.com/issues?filter=12347882)_ (go to top right corner to `Tools` and select `Bulk Change`)
+  - check for jiras which could be in `5.next` and marked as `Duplicate` or `Won't fixed` or similar _strange_ resolution. Fix such jiras appropriately.
+* Email jbossts-announce@lists.jboss.org with the text from [https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing](https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing)
+* Using Tweetdeck as the [narayana_io](https://twitter.com/narayana_io/) publish a tweet like: _Narayana on Twitter: "Narayana https://t.co/Bhl82qsE3g released - find out more at https://t.co/BTTOC7lrCR #narayanaio"_
