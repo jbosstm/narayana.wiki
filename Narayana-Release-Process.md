@@ -18,7 +18,7 @@ For the release would be successful your environment has to satisfy several prec
 * create a new [WildFly issue](https://issues.redhat.com) which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-13494). Remember the number of the created issue.
   - Select a 'Fix Version/s' and Priority (if appropriate).
   - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
-* inform in advance the team at the mailing list `jbossts@jboss.org` that you are going to create a new release
+* inform the team at the mailing list `jbossts@jboss.org` in advance that you are going to create a new release
 
 ### Prerequisite before starting the shell script
 
