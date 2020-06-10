@@ -32,7 +32,7 @@ For the release would be successful your environment has to satisfy several prec
 
 > **_WARN_:** don't use directory `~/tmp/narayana` as the release process uses that directory for own purposes (use `rm -rf ~/tmp/narayana` before running the script)
 
-* part of the release process is publishing the web page [https://narayana.io](https://narayana.io). For this process the page build is processed on the local machine. You have to get installed `awestruct` (see http://awestruct.org/getting_started/)
+* as part of the release process there is publishing a new version of [https://narayana.io](https://narayana.io) web page. The page is built on the local machine. For this you have to get installed `awestruct` (see http://awestruct.org/getting_started/)
 
 > **_NOTE_:** as a starting point you may try to use
 >
