@@ -24,7 +24,7 @@ For the release would be successful your environment has to satisfy several prec
   <password>[password for jboss nexus connection]</password> <!-- same to developers.redhat.com -->
 </server>
 ```
-* find out and make a note somewhere of your `username` and `password` to login to [Red Hat JBoss jira at issues.redhat.com](https://issues.redhat.com)
+* find out your `username` and `password` to login to [Red Hat JBoss jira at issues.redhat.com](https://issues.redhat.com)
 * the repository that you process with the release has to define `upstream` remote
   - when you doing brand new clone of the repository you can do with `git clone https://github.com/jbosstm/narayana.git -o upstream narayana-release`
   - when you use existing repository folder you can do with `git remote add upstream https://github.com/jbosstm/narayana.git; git fetch upstream; git reset --hard upstream/master`
@@ -46,3 +46,21 @@ For the release would be successful your environment has to satisfy several prec
 > The following versions worked for me in particular:
 >
 > `gem install haml:4.0.5; gem install asciidoctor:1.5.2; gem install mime-types:2.1; gem install rest-client:1.7.2; gem install listen:2.7.1; gem install rack:1.5.2; gem install git:1.2.6; gem install guard:2.13.0; gem install guard-livereload:2.1.2; gem install logging:2.0; gem install oga:1.3; gem install parallel:1.1.2`
+
+* be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm) (plus you need a permission to do that push)
+* be sure to have running the docker daemon (you may use `systemctl start docker`)
+* create a new [WildFly issue](https://issues.redhat.com) which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-13494). Remember the number of the created issue.
+
+### Launch the release
+
+Go to the place the Narayana repository resides (`export NARAYANA_SRC=$PWD/narayana-release; cd $NARAYANA_SRC`).
+
+Run the script 
+
+```
+./narayana-release-process.sh 5.10.6.Final 5.10.7.Final WFLY-XXXX
+```
+
+* `5.10.6.Final` is the release to be done (aka. the most probably the `pom.xml` is currently at version `5.10.6.Final-SNAPSHOT`)
+* there will be injected version `5.10.7.Final-SNAPSHOT` to all `pom.xml` files (as the new version for local builds from the `master` branch)
+* `WFLY-XXXX` is the number of the issue created 
