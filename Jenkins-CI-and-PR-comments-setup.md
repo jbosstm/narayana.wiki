@@ -57,4 +57,9 @@ curl -H "Authorization: token $GITHUB_TOKEN" -s https://api.github.com/repos/$GI
 # Some 'jq' queries to get specific fields
 curl -H "Authorization: token $GITHUB_TOKEN" -s https://api.github.com/repos/$GIT_ACCOUNT/$GIT_REPO/issues/$PULL_NUMBER/comments | jq '.[] | {user: .user.login, body: .body}'
 
+# to add a comment on the pull request
+TEXT=...
+JSON="{ \"body\": \"$TEXT\" }"
+curl -d "$JSON" -H "Authorization: token $GITHUB_TOKEN" https://api.github.com/repos/$GIT_ACCOUNT/$GIT_REPO/issues/$PULL_NUMBER/comments
+
 ```
