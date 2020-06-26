@@ -31,3 +31,30 @@ Then the job may use the environmental variable (e.g. *BOT_TOKEN*) in the shell 
 The `curl` with token calls is run with header parameter `-H "Authorization: token $GITHUB_TOKEN"` (or for *bat* script `-H "Authorization: token %GITHUB_TOKEN%"`). See https://developer.github.com/changes/2020-02-14-deprecating-password-auth/.
 
 Examples for querying the GitHub API
+
+```sh
+export GIT_ACCOUNT=jbosstm
+export GIT_REPO=narayana
+export PULL_NUMBER=...
+
+# pull request description
+curl -H "Authorization: token $GITHUB_TOKEN" -s https://api.github.com/repos/$GIT_ACCOUNT/$GIT_REPO/pulls/$PULL_NUMBER
+
+# in shell script
+PULL_DESCRIPTION=$(curl -H "Authorization: token $GITHUB_TOKEN" -s https://api.github.com/repos/$GIT_ACCOUNT/$GIT_REPO/pulls/$PULL_NUMBER)
+PULL_DESCRIPTION_BODY=$(printf '%s' "$PULL_DESCRIPTION" | tr -d '\n\r[:space:]' | sed 's/",/\n/g' | sed 's/,"/\n/g' | grep body\":)
+
+# to check the state of the pull request
+if [[ $PULL_DESCRIPTION =~ "\"state\": \"closed\"" ]]; then
+  echo "pull closed"
+fi
+
+# pull request standard(!) comments
+curl -H "Authorization: token $GITHUB_TOKEN" -s https://api.github.com/repos/$GIT_ACCOUNT/$GIT_REPO/issues/$PULL_NUMBER/comments
+# pull request review(!) comments
+curl -H "Authorization: token $GITHUB_TOKEN" -s https://api.github.com/repos/$GIT_ACCOUNT/$GIT_REPO/pulls/$PULL_NUMBER/comments
+
+# Some 'jq' queries to get specific fields
+curl -H "Authorization: token $GITHUB_TOKEN" -s https://api.github.com/repos/$GIT_ACCOUNT/$GIT_REPO/issues/$PULL_NUMBER/comments | jq '.[] | {user: .user.login, body: .body}'
+
+```
