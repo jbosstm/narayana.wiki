@@ -69,7 +69,7 @@ Go to the place where Narayana repository resides and run the script
 
 * `5.10.6.Final` is the release to be done (aka. the most probably the `pom.xml` is currently at version `5.10.6.Final-SNAPSHOT`)
 * there will be injected version `5.10.7.Final-SNAPSHOT` as a new version to all `pom.xml` files (as the version which will be used for the local builds from the `master` branch)
-* `WFLY-XXXX` is the number of the issue created 
+* `WFLY-XXXX` is the issue number of Narayana component upgrade for WildFly
 
 ### Post release actions
 
