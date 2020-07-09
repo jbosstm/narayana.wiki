@@ -1,6 +1,6 @@
 The new Narayana [releases](../wiki/Narayana-Release-Process) are issued from the [`master`](https://github.com/jbosstm/narayana/tree/master/) branch.
 
-But Narayana contains some maintenance branches (e.g. [`5.9`](https://github.com/jbosstm/narayana/tree/5.9)). This wiki documents steps which are needed to be done for newly created maintenance branch.
+But Narayana provides some maintenance branches as well (e.g. [`5.9`](https://github.com/jbosstm/narayana/tree/5.9)). This wiki documents steps which are needed to be done for newly created maintenance branch.
 
 ## Changes in release scripts
 
