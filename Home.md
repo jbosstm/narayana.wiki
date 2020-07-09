@@ -5,5 +5,5 @@ For general information about Narayana please check the https://narayana.io/ whe
 This wiki documents the development processes and supplies information for developers.
 
 
-* [Narayana release process documented](../../wiki/Narayana-Release-Process)
-* [How to setup Jenkins CI and posting comments to github](../../wiki/Jenkins-CI-and-PR-comments-setup)
+* [Narayana release process documented](../wiki/Narayana-Release-Process)
+* [How to setup Jenkins CI and posting comments to github](../wiki/Jenkins-CI-and-PR-comments-setup)
