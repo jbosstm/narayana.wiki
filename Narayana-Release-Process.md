@@ -78,5 +78,10 @@ Go to the place where Narayana repository resides and run the script
   - change `Resolved` issues which were part of the release to `Closed` (check the `Fixed Version` is one that you've just released)
   - this can be done by Jira bulk operation over some search (e.g. over filter _[JBTM 5.next Resolved](https://issues.redhat.com/issues?filter=12347882)_ (go to top right corner to `Tools` and select `Bulk Change`)
   - check for jiras which could be in `5.next` and marked as `Duplicate` or `Won't Fix` or similar _strange_ resolutions. Fix state of such jiras appropriately.
+
+#### Post release actions - from `master` branch
+
+This does not apply for (maintenance branches)[../wiki/Creating-a-maintenance-branch].
+
 * Email jbossts-announce@lists.jboss.org with the text from [https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing](https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing)
 * Using Tweetdeck as the [narayana_io](https://twitter.com/narayana_io/) publish a tweet like: _Narayana on Twitter: "Narayana https://t.co/Bhl82qsE3g released - find out more at https://t.co/BTTOC7lrCR #narayanaio"_
