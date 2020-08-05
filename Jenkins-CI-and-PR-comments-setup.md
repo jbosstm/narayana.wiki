@@ -24,7 +24,7 @@ Next every job(!) has to add binding which puts the secret text to the environme
 
 ![Binding of secret to Jenkins job](https://github.com/jbosstm/artifacts/raw/master/github_wiki/binding-in-jenkins.png)
 
-Then the job may use the environmental variable (e.g. *BOT_TOKEN*) in the shell script.
+Then the job may use the environmental variable (e.g. *BOT_TOKEN* or *GITHUB_TOKEN* as used in examples below) in the shell script.
 
 # Curl command to query
 
