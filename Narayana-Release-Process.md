@@ -6,7 +6,7 @@ This page provides instruction that must be done in order when doing a release o
 
 The Narayana release process is semi-automated. It's expected to be run "manually" on the local machine. The particular steps are automatized by shell script [narayana-release-process.sh](https://github.com/jbosstm/narayana/blob/master/narayana-release-process.sh).
 
-For the release would be successful your environment has to satisfy several preconditions. As each Narayana branch has got a slightly different content of the release shell script then the preconditions may vary.
+For the release would be successful your environment has to satisfy several preconditions. As each Narayana branch has got a slightly different content of the release script the preconditions may vary.
 
 > **_WARN:_** For the success of the entire release process the access to Red Hat's internal systems (VPN connected, permissions for [jboss nexus](https://repository.jboss.org/nexus), ...) is necessary.
 
