@@ -76,7 +76,7 @@ Go to the place where Narayana repository resides and run the script
 * Manage versions of the issues at https://issues.redhat.com
   - change the fixed version `5.next` to the released version. Then create a new version named `5.next` again. All can be managed at [https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions](https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions)
   - change `Resolved` issues which were part of the release to `Closed` (check the `Fixed Version` is one that you've just released)
-  - this can be done by Jira bulk operation over some search (e.g. over filter _[JBTM 5.next Resolved](https://issues.redhat.com/issues?filter=12347882)_ (go to top right corner to `Tools` and select `Bulk Change`)
+  - this can be done by Jira bulk operation over some search (e.g. over filter _[JBTM 5.next Resolved](https://issues.redhat.com/issues/?filter=12347882)_ (go to top right corner to `Tools` and select `Bulk Change`)
   - check for jiras which could be in `5.next` and marked as `Duplicate` or `Won't Fix` or similar _strange_ resolutions. Fix state of such jiras appropriately.
 
 #### Post release actions - from `master` branch
