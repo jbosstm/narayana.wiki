@@ -81,7 +81,7 @@ Go to the place where Narayana repository resides and run the script
 
 #### Post release actions - from `master` branch
 
-This does not apply for (maintenance branches)[../wiki/Creating-a-maintenance-branch].
+This does not apply for [maintenance branches](../wiki/Creating-a-maintenance-branch).
 
 * Email jbossts-announce@lists.jboss.org with the text from [https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing](https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing)
 * Using Tweetdeck as the [narayana_io](https://twitter.com/narayana_io/) publish a tweet like: _Narayana on Twitter: "Narayana https://t.co/Bhl82qsE3g released - find out more at https://t.co/BTTOC7lrCR #narayanaio"_
