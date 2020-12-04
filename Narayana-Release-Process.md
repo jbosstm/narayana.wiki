@@ -85,3 +85,7 @@ This does not apply for [maintenance branches](../wiki/Creating-a-maintenance-br
 
 * Email jbossts-announce@lists.jboss.org with the text from [https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing](https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing)
 * Using Tweetdeck as the [narayana_io](https://twitter.com/narayana_io/) publish a tweet like: _Narayana on Twitter: "Narayana https://t.co/Bhl82qsE3g released - find out more at https://t.co/BTTOC7lrCR #narayanaio"_
+
+## Release Narayana *4.17* branch
+
+There is only a small addition to what is said above regarding `4.17`. The non-`upstream` branches could not be released to maven central and there are tagged just on github. This is the process for `4.17`.
