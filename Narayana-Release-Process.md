@@ -88,4 +88,4 @@ This does not apply for [maintenance branches](../wiki/Creating-a-maintenance-br
 
 ## Release Narayana *4.17* branch
 
-There is only a small addition to what is said above regarding `4.17`. The non-`upstream` branches could not be released to maven central and there are tagged just on github. This is the process for `4.17`.
+There is only a small addition to what is said above regarding `4.17`. The non-`upstream` branches could not be released to maven central and they are tagged just on github. This is the process for `4.17`.
