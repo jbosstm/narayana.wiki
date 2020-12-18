@@ -21,9 +21,11 @@ cd jboss-eap
 export JBOSS_HOME="$PWD/build/target/jboss-as-7.5.23.Final-redhat-SNAPSHOT/"
 cd ../narayana/
 cp $JBOSS_HOME/docs/examples/configs/standalone-xts.xml $JBOSS_HOME/standalone/configuration/ &&\
-sed -i 's/\(<recovery-environment \)/\1 recovery-listener="true" /' $JBOSS_HOME/standalone/configuration/standalone-xts.xml
-# configure logging in $JBOSS_HOME/standalone/configuration/standalone-xts.xml, add/change the logger levels like this
+sed -i 's/\(<recovery-environment \)/\1 recovery-listener="true" /'\
+     $JBOSS_HOME/standalone/configuration/standalone-xts.xml
 
+# configure logging in $JBOSS_HOME/standalone/configuration/standalone-xts.xml
+# add/change the logger levels like this
 <logger category="com.arjuna">
     <level name="TRACE"/>
 </logger>
