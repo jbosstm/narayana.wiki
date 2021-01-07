@@ -39,7 +39,15 @@ wildfly-operator-6cb6b67b4f-jsd6n   1/1     Running   7          97m
 +
 * deleting the testing app `oc delete WildflyServer quickstart` and deleting the operator `oc delete ` and going to work with bootable jar
 ** `oc get all` should be showing no k8c objects
-* building the operator on our own
+
+== Building the operator on our own
+
+[NOTE]
+====
+This section talks about specific branch which provides feature of WildFly bootable jar to Operator.
+The same is valid for any other branch or `master` branch of WildFly Operator.
+====
+
 * install golang + setup env variables (probably needed, not fully sure what is changing in the space of golang) + build WFLY operator
 +
 [source,bash]
