@@ -1,5 +1,9 @@
 **[HOME](../wiki)**
 
+* [Narayana release](../wiki/Narayana-Release-Process)
+* [Jenkins CI and GitHub](../wiki/Jenkins-CI-and-PR-comments-setup)
+* [Maintenance branch](../wiki/Creating-a-maintenance-branch)
+
 Step by step guides
 
 * [XTS on 4.17](../wiki/XTS-on-4.17-::-Step-by-Step)
