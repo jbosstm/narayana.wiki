@@ -1,4 +1,6 @@
-How to get running WildFly Operator on OpenShift CRC on localhost.
+How to get running WildFly Operator on OpenShift CRC on localhost and how to build the WildFly operator from sources
+
+== Running CodeReady Containers (OpenShift on localhost)
 
 * Download CodeReady Containers: https://cloud.redhat.com/openshift/install/crc/installer-provisioned and unpack
 * `crc setup`
@@ -18,7 +20,9 @@ CRC_VERSION=`crc version | grep 'OpenShift version' | sed 's/OpenShift version: 
 cat ${HOME}/.crc/cache/crc_libvirt_${CRC_VERSION}/kubeadmin-password
 KUBEADMIN_PASSWORD=`cat ${HOME}/.crc/cache/crc_libvirt_${CRC_VERSION}/kubeadmin-password`
 ----
-+
+
+== Running quickstart of WildFly Operator
+
 * `./wildfly-operator/build/run-openshift.sh`
 ** check `oc get deploy`; expected output
 +
@@ -40,7 +44,7 @@ wildfly-operator-6cb6b67b4f-jsd6n   1/1     Running   7          97m
 * deleting the testing app `oc delete WildflyServer quickstart` and deleting the operator `oc delete ` and going to work with bootable jar
 ** `oc get all` should be showing no k8c objects
 
-== Building the operator on our own
+== Building the operator from sources
 
 [NOTE]
 ====
