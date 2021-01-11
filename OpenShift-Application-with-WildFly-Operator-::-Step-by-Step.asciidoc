@@ -1,4 +1,4 @@
-Describing steps to deploy an application with WildFly (or WildFly bootable jar) to OpenShift. For starting the OpenShift on localhost check first the guide on [WildFly Operator](../wiki/OpenShift-WildFly-Operator-::-Step-by-Step).
+Describing steps to deploy an application with WildFly (or WildFly bootable jar) to OpenShift. For starting the OpenShift on localhost check first the guide [WildFly Operator](../wiki/OpenShift-WildFly-Operator-::-Step-by-Step).
 
 This article expects you running an example from https://github.com/ochaloup/wildfly-jar-maven-plugin/tree/xa-transaction-example/examples/transactions-xa.
 
