@@ -46,6 +46,7 @@ zip -r /tmp/jboss-eap-7.3.4-quickstarts-updated.zip jboss-eap-7.3.4.GA-quickstar
 ----
 +
 . Go (or clone) to the folder with the Manuscripts
++
 [source,sh]
 ----
 git clone git@gitlab.mw.lab.eng.bos.redhat.com:jbossqe-eap/manu-unit-eap-quickstarts.git
