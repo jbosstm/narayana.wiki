@@ -1,0 +1,139 @@
+This guide shows how to get running the link:https://source.redhat.com/groups/public/jboss-enterprise-application-platform-qe/manutestexecutionframework/manu_test_execution_framework_wiki/getting_started_with_development_in_manu[Manu] based https://gitlab.hosts.mwqe.eng.bos.redhat.com/jbossqe-eap/manu-unit-eap-quickstarts[JBoss EAP quickstart testuite].
+
+When developing a new or adjusting an old WildFly quickstart then there should be reated a new https://gitlab.hosts.mwqe.eng.bos.redhat.com/jbossqe-eap/manu-unit-eap-quickstarts/-/tree/develop/src/main/resources/org/jboss/manu/eap/quickstarts/eap7x[manuscript] (or adjusted the existing one) which defines the test for that quickstart
+
+
+WARNING: This is a bit troublesome for me and I don't know if the presented guidelines
+         are the easiest or even good enough.
+
+== HOW TO
+
+. Download the EAP artifacts from http://download.eng.brq.redhat.com/released/JBoss-middleware/eap7/
++
+We need the `jboss-eap-...-full-maven-repository.zip`, `jboss-eap-...-quickstarts.zip` and `jboss-eap-....zip`.
++
+. Unzip the maven repository and quickstarts to some directory
++
+[source,sh]
+----
+cd /tmp
+unzip ~/Downloads/jboss-eap-7.3.4-full-maven-repository.zip
+unzip ~/Downloads/jboss-eap-7.3.4-quickstarts.zip
+----
++
+. Build the quickstarts in the current form (mainly to get poms and download possibly needed jars)
++
+[source,sh]
+----
+cd jboss-eap-7.3.4.GA-quickstarts
+mvn clean install -DskipTests -Dmaven.repo.local=/tmp/jboss-eap-7.3.4.GA-maven-repository/maven-repository
+cd -
+----
+. In the next step we have quickstart changes we want to test with Manu tests.
+  Then update the unzipped quickstart folder with the new quickstart or update the existing one.
++
+[source,sh]
+----
+cp -r ~/jboss/quickstart/ejb-txn-remote-call/ jboss-eap-7.3.4.GA-quickstarts
+----
++
+. Zip the both folders
++
+[source,sh]
+----
+zip -r /tmp/jboss-eap-7.3.4.GA-maven-repository-updated.zip jboss-eap-7.3.4.GA-maven-repository
+zip -r /tmp/jboss-eap-7.3.4-quickstarts-updated.zip jboss-eap-7.3.4.GA-quickstarts
+----
++
+. Go (or clone) to the folder with the Manuscripts
+[source,sh]
+----
+git clone git@gitlab.mw.lab.eng.bos.redhat.com:jbossqe-eap/manu-unit-eap-quickstarts.git
+cd manu-unit-eap-quickstarts
+----
++
+. Prepare the Manu execution
++
+[source,sh]
+----
+export BUILD_ZIP_URL='file:///home/ochaloup/Downloads/eap/jboss-eap-7.3.4.zip'
+export BUILD_QUICKSTART_ZIP_URL='file:///tmp/jboss-eap-7.3.4-quickstarts-updated.zip'
+export MAVEN_REPOSITORY='file:///tmp/jboss-eap-7.3.4.GA-maven-repository-updated.zip'
+----
++
+. Compile Manu project to be prepared to execute the manu test in the next step
++
+[source,sh]
+----
+mvn clean install -DskipTests
+----
++
+. To check if the basic setup works fine you can run the following Manu test
++
+[source,sh]
+----
+mvn clean compile manu:execute -Dmanu.scriptPath=org/jboss/manu/eap/quickstarts/dependency-sources.manu \
+  -Deap.zip.url=$BUILD_ZIP_URL -Deap.quickstarts.zip.url=$BUILD_QUICKSTART_ZIP_URL -Deap.maven.repository.zip.url=$MAVEN_REPOSITORY
+----
++
+. Hack the Manuscript you want to run to be aware of your local `~/.repository` folder.
+  You can do so by adding following Manu unit declaration to the desired `.manu` file
+  below the manu unit `execute unit org.jboss.manu.eap.units.CreateMavenSettingsXml`
+  (the `HackingMaven` has to be executed after the settings xml is created).
++
+[source]
+----
+execute unit org.jboss.manu.common.units.NativeCommand HackingMaven {
+  command=sed
+  command.working.directory=/home/ochaloup/jboss/manu-unit-eap-quickstarts/out/CreateSettingsXml/workspace/
+  command.arguments=-i, s|<repositories>|<repositories><repository><id>my-internal-site</id><url>file:///home/<YOUR_USER_NAME>/.m2/repository/</url></repository>|,settings.xml
+}
+----
++
+. Run the desired Manu test by referencing the `.manu` file
++
+[source,sh]
+----
+mvn clean compile manu:execute -Dmanu.scriptPath=org/jboss/manu/eap/quickstarts/dependency-sources.manu \
+  -Deap.zip.url=$BUILD_ZIP_URL -Deap.quickstarts.zip.url=$BUILD_QUICKSTART_ZIP_URL -Deap.maven.repository.zip.url=$MAVEN_REPOSITORY
+----
++
+. When something needs to be changed in the code then you will need to change the quickstart
+  and zip it again.
+
+== Tips
+
+Manudoc with description of the Manu unit options is available for example at:
+http://repository.engineering.redhat.com/nexus/content/repositories/jboss-qa-releases/jbossqe-eap-tools-manu/manu-eap-dist/1.1.159/manu-eap-dist-1.1.159nat.zip
+After extracting the manudoc can be checked with like `firefox doc/manudoc/index.html`.
+
+The logs can be found at `log/manu-*.log`.
+For particular unit log output can be found at `out/<unit-name>/*`.
+
+== Trouble shooting
+
+=== 1)
+
+There is error on enforcer about `http://` is defined as respository?
+
+*Solution:* Try to add to manuscript file to manu unit for maven execution (e.g. `org.jboss.manu.eap.quickstarts.QuickstartsMaven`)
+            the parameters which skp the enforcer plugin (or force it to not fail): `-Dinsecure.repositories=WARN -Denforcer.skip=true`.
+
+=== 2)
+
+Enforcer plugin  fails with
+
+====
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M2:enforce (enforce-java-version)
+on project quickstart-parent: Unable to parse configuration of mojo org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M2:enforce
+for parameter bannedRepositories: Cannot assign configuration entry 'bannedRepositories' with value
+'http://*' of type java.lang.String to property of type java.util.List -> [Help 1]
+====
+
+*Solution:* try to upgrade to newer Maven version (e.g. 3.6.3)
+
+=== 3)
+
+In case of failure during compilation `Failed to execute goal org.codehaus.mojo:findbugs-maven-plugin:3.0.1:findbugs`
+
+*Solution:* try to downgrade the Maven version (e.g. to 3.3.9).
