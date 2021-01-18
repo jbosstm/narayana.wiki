@@ -3,8 +3,8 @@ This guide shows how to get running the link:https://source.redhat.com/groups/pu
 When developing a new or adjusting an old WildFly quickstart then there should be reated a new https://gitlab.hosts.mwqe.eng.bos.redhat.com/jbossqe-eap/manu-unit-eap-quickstarts/-/tree/develop/src/main/resources/org/jboss/manu/eap/quickstarts/eap7x[manuscript] (or adjusted the existing one) which defines the test for that quickstart
 
 
-WARNING: This is a bit troublesome for me and I don't know if the presented guidelines
-         are the easiest or even good enough.
+WARNING: This process is a bit troublesome for me and I don't know if the presented guideline
+         is the easiest or even good enough.
 
 == HOW TO
 
