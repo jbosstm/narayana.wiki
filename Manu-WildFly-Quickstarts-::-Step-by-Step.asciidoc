@@ -105,7 +105,7 @@ mvn clean compile manu:execute -Dmanu.scriptPath=org/jboss/manu/eap/quickstarts/
 == Tips
 
 Manudoc with description of the Manu unit options is available for example at:
-http://repository.engineering.redhat.com/nexus/content/repositories/jboss-qa-releases/jbossqe-eap-tools-manu/manu-eap-dist/1.1.159/manu-eap-dist-1.1.159nat.zip
+http://repository.engineering.redhat.com/nexus/content/repositories/jboss-qa-releases/jbossqe-eap-tools-manu/manu-eap-dist/1.1.159/manu-eap-dist-1.1.159.zip
 After extracting the manudoc can be checked with like `firefox doc/manudoc/index.html`.
 
 The logs can be found at `log/manu-*.log`.
