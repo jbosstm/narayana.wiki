@@ -10,3 +10,7 @@ Step by step guides
 * [WildFly Operator](../wiki/OpenShift-WildFly-Operator-::-Step-by-Step)
 * [OpenShift app](../wiki/OpenShift-Application-with-WildFly-Operator-::-Step-by-Step)
 * [Manu WFLY Quickstarts](../wiki/Manu-WildFly-Quickstarts-::-Step-by-Step)
+
+Misc
+
+* [LRA API notes](../wiki/Narayana-LRA-API-Notes)
