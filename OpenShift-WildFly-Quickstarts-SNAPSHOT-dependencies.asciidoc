@@ -132,4 +132,4 @@ https://github.com/jbosstm/narayana/wiki/OpenShift-WildFly-Operator-::-Step-by-S
 ====
 
 With `podman push` the build on OpenShift should be triggered and
-the app should be built successfully.
+the app should be built successfully (`oc logs -f helloworld-build-artifacts-2-build`).
