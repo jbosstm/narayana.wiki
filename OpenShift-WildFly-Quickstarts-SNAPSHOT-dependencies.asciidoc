@@ -1,0 +1,135 @@
+= How to build WildFly quickstart docker image in SNAPSHOT version
+
+The WildFly images uses s2i. They expect to configure a github repository
+which will be taken and build in OpenShift environment.
+We usually want to build one of the quickstarts folders (that provides a `war` file
+  in the `target` directory). For that we will use the `-p GIT_CONTEXT_DIR`
+and then how the build gets the
+link:https://github.com/wildfly/quickstart/blob/20.0.0.Final/pom.xml#L28[`quickstart-parent`]
+artifact in version `-SNAPSHOT`?
+Hardly, we need to provide it to the build somehow.
+
+There are https://stackoverflow.com/questions/44500428/openshift-add-custom-maven-repository[more options].
+Here we will update the base WildFly s2i image
+and inject there the `jar` files under the local maven repo - the directory
+that's used with s2i image on build, i.e. `-Dmaven.repo.local=/tmp/artifacts/m2`.
+
+== Steps
+
+* Install builder image streams
++
+[source,sh]
+----
+oc create -f https://raw.githubusercontent.com/wildfly/wildfly-s2i/v22.0/imagestreams/wildfly-centos7.json
+----
++
+* Install runtime image streams
++
+[source,sh]
+----
+oc create -f https://raw.githubusercontent.com/wildfly/wildfly-s2i/v22.0/templates/wildfly-runtime-imagestream.yml
+----
++
+* Deploy chain build template
++
+[source,sh]
+----
+oc create -f https://raw.githubusercontent.com/wildfly/wildfly-s2i/v22.0/templates/wildfly-s2i-chained-build-template.yml
+----
+
+As you can see the `yaml` works with _WildFly 22.0.0.Final_.
+Let's say we have the quickstart in version
+link:https://github.com/wildfly/quickstart/blob/aeb83ff16f8ffef5ff0e12e8a5c0908ea752fb47/helloworld/pom.xml#L28[_23.0.0.Final-SNAPSHOT_].
+
+Creating a new *helloword* application would be like
+
+[source,sh]
+----
+oc new-app --template=wildfly-s2i-chained-build-template \
+  -p IMAGE_STREAM_NAMESPACE=$(oc project -q) \
+  -p APPLICATION_NAME=helloworld -p GIT_REPO=https://github.com/wildfly/quickstart.git \
+  -p GIT_BRANCH=master -p GIT_CONTEXT_DIR=helloworld
+----
+
+The template `wildfly-s2i-chained-build-template` will use the image from the _ImageStream_ `wildfly`,
+tag `latest`. The ImageStream was created above within `wildfly-cenots7.json`.
+We can check what's the image from the _ImageStream_ with `oc get istag/wildfly:latest`.
+
+The build with `-SNAPSHOT` dependencies fail on nexus download error
+
+----
+Could not find artifact org.wildfly.quickstarts:quickstart-parent:pom:23.0.0.Final-SNAPSHOT
+in central (https://repo1.maven.org/maven2) and 'parent.relativePath' points at wrong local POM @ line 21, column 13
+----
+
+Let's inject the maven repository to docker image.
+First we need the mave repository, second updating the base image,
+third pushing it as a new image to _wildfly_ _ImageStream_.
+
+[source,sh]
+----
+## Building projects
+# expecting the master branch is in version 23.0.0.Final-SNAPSHOT currently
+git clone https://github.com/wildfly/wildfly
+cd wildfly
+mvn clean install -DskipTests
+cd -
+
+git clone https://github.com/wildfly/boms
+cd boms
+mvn clean install
+cd -
+
+git clone https://github.com/wildfly/quickstarts
+cd quickstarts
+mvn clean install -pl .,helloword
+cd -
+
+## Creating local repo to be injected
+mkdir -p /tmp/artifacts/m2
+
+mkdir -p /tmp/artifacts/m2/org/wildfly/quickstarts/quickstart-parent/
+cp -r ~/.m2/repository/org/wildfly/quickstarts/quickstart-parent/* /tmp/artifacts/m2/org/wildfly/quickstarts/quickstart-parent/
+mkdir -p /tmp/artifacts/m2/org/wildfly/quickstarts/helloworld
+cp -r ~/.m2/repository/org/wildfly/quickstarts/helloworld/* /tmp/artifacts/m2/org/wildfly/quickstarts/helloworld
+mkdir -p /tmp/artifacts/m2/org/wildfly/bom/
+cp -r ~/.m2/repository/org/wildfly/bom/* /tmp/artifacts/m2/org/wildfly/bom/
+
+# optionally speeding-up the OpenShift build process as we download here
+cd quickstarts
+mvn clean install -Dmaven.repo.local=/tmp/artifacts/m2 -pl helloworld
+----
+
+When repository is filled with the built `-SNAPSHOT` artifacts we can push
+it to the base image.
+
+
+[source,sh]
+----
+export THE_IMAGE=quay.io/wildfly/wildfly-centos7:latest
+podman pull $THE_IMAGE
+podman create --name build_container $THE_IMAGE
+cd /tmp
+tar -cf - artifacts --mode u=+rwx,g=+rwx,o=+rwx --owner jboss:185 --group jboss:185 | docker cp --extract - build_container:/tmp/
+podman commit build_container default-route-openshift-image-registry.apps-crc.testing/$(oc project -q)/wildfly:latest
+
+# let's push to CRC registry
+podman push default-route-openshift-image-registry.apps-crc.testing/$(oc project -q)/wildfly:latest --tls-verify=false
+----
+
+[NOTE]
+====
+`tar` is a trick (workaround) to work with particular user:id name.
+The WildFly assemble s2i scripts want to change (or chmod) the content of  the s2i folder.
+There needs to be a permission for `jboss` user can do so.
+`tar` makes possible to say what is the user that the file belongs to.
+====
+
+[NOTE]
+====
+To get info about CRC and registry set-up check
+https://github.com/jbosstm/narayana/wiki/OpenShift-WildFly-Operator-::-Step-by-Step
+====
+
+With `podman push` the build on OpenShift should be triggered and
+the app should be built successfully.
