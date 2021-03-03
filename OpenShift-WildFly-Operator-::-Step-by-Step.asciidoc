@@ -17,7 +17,6 @@ How to get running WildFly Operator on OpenShift CRC on localhost and how to bui
 ----
 # check file ${HOME}/.crc/cache/crc_libvirt_*/kubeadmin-password
 CRC_VERSION=`crc version | grep 'OpenShift version' | sed 's/OpenShift version: \([^ ]*\).*/\1/'`
-cat ${HOME}/.crc/cache/crc_libvirt_${CRC_VERSION}/kubeadmin-password
 KUBEADMIN_PASSWORD=`cat ${HOME}/.crc/cache/crc_libvirt_${CRC_VERSION}/kubeadmin-password`
 ----
 
