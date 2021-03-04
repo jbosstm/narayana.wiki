@@ -68,16 +68,17 @@ git fetch yersan bootable-jar
 # start building the operator go code
 make build
 make image
+
+# verify the image was built and is in docker/podman localhost storage
+docker images
+# tag the image
+docker tag quay.io/wildfly/wildfly-operator:latest default-route-openshift-image-registry.apps-crc.testing/$(oc project -q)/wildfly-operator:latest
 ----
 +
 * Tag image and push it to CRC internal registry
 +
 [source,bash]
 ----
-# verify the image was built and is in docker/podman localhost storage
-docker images
-# tag the image
-docker tag quay.io/wildfly/wildfly-operator:latest default-route-openshift-image-registry.apps-crc.testing/$(oc project -q)/wildfly-operator:latest
 # allow s2i to access the insecure registries
 CLUSTER_ADDRESS=https://api.crc.testing:6443
 oc login -u kubeadmin -p ${KUBEADMIN_PASSWORD} ${CLUSTER_ADDRESS}
