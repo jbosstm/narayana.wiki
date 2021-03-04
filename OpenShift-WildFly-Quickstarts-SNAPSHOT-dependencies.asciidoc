@@ -151,5 +151,5 @@ oc delete svc,deploy helloworld
 oc new-app $(oc project -q)/client -e JAVA_OPTS_APPEND='-Dwildfly.config.url=$JBOSS_HOME/standalone/configuration/custom-config.xml' \
   -e DB_SERVICE_PREFIX_MAPPING='test-postgresql=TEST' -e TEST_USERNAME=test -e TEST_PASSWORD=test -e TEST_DATABASE=test \
   -e TEST_DRIVER=postgresql -e TEST_POSTGRESQL_SERVICE_HOST=postgresql -e TEST_POSTGRESQL_SERVICE_PORT=5432 -e TEST_NONXA=false \
-  -e TEST_JNDI='java:jboss/datasources/ejbJtaDs' -e OPENSHIFT_KUBE_PING_NAMESPACE=$(oc project -q) -e STATEFULSET_HEADLESS_SERVICE_NAME=client
+  -e TEST_JNDI='java:jboss/datasources/ejbJtaDs' -e KUBERNETES_NAMESPACE=$(oc project -q) -e STATEFULSET_HEADLESS_SERVICE_NAME=client
 ----
