@@ -130,7 +130,7 @@ There needs to be a permission for `jboss` user can do so.
 [NOTE]
 ====
 With troubles on pushing to CRC registry try the steps from
-link:../wiki/OpenShift-WildFly-Operator-::-Step-by-Step#configure-crc-registry
+link:../wiki/OpenShift-WildFly-Operator-::-Step-by-Step#configure-crc-registry[]
 ====
 
 With `podman push` the build on OpenShift should be triggered and
