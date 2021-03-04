@@ -106,6 +106,7 @@ it to the base image.
 
 [source,sh]
 ----
+# verify the image name with exploring the ImageStream (e.g. oc describe is wildfly | grep 'tagged from')
 export THE_IMAGE=quay.io/wildfly/wildfly-centos7:latest
 podman pull $THE_IMAGE
 podman create --name build_container $THE_IMAGE
