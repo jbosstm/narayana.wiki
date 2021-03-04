@@ -92,6 +92,9 @@ oc patch --type=merge --patch='{
                 }                                      
               }' \
         image.config.openshift.io/cluster
+# restart after patching the config
+crc stop; crc start
+
 # push the image to CRC registry
 oc login -u developer -p developer https://api.crc.testing:6443
 docker login -u developer -p $(oc whoami -t) default-route-openshift-image-registry.apps-crc.testing --tls-verify=false
