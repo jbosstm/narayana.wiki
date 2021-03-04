@@ -143,7 +143,9 @@ Starting application (creating `Deployment`)
 [source,sh]
 ----
 # for helloworld
-oc new-app $(oc project -q)/helloword
+oc new-app $(oc project -q)/helloworld
+# to delete
+oc delete svc,deploy helloworld
 
 # for ejb-txn-remote-call/client
 oc new-app $(oc project -q)/client -e JAVA_OPTS_APPEND='-Dwildfly.config.url=$JBOSS_HOME/standalone/configuration/custom-config.xml' \
