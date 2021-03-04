@@ -76,8 +76,7 @@ docker images
 docker tag quay.io/wildfly/wildfly-operator:latest default-route-openshift-image-registry.apps-crc.testing/$(oc project -q)/wildfly-operator:latest
 ----
 +
-[[configure-crc-registry]]
-* Configure CRC registry to allow insecure pushes and push it to CRC internal registry
+* [[configure-crc-registry]] Configure CRC registry to allow insecure pushes and push it to CRC internal registry
 +
 [source,bash]
 ----
