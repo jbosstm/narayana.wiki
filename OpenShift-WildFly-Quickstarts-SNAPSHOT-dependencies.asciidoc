@@ -97,7 +97,7 @@ cp -r ~/.m2/repository/org/wildfly/bom/* /tmp/artifacts/m2/org/wildfly/bom/
 
 # optionally speeding-up the OpenShift build process as we download here
 cd quickstarts
-mvn clean install -Dmaven.repo.local=/tmp/artifacts/m2 -pl helloworld
+mvn clean install -Dmaven.repo.local=/tmp/artifacts/m2 -pl .,helloworld -Dmaven.repo.local=/tmp/artifacts/m2
 ----
 
 When repository is filled with the built `-SNAPSHOT` artifacts we can push
