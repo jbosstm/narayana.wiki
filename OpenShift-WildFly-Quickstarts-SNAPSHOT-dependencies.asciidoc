@@ -86,18 +86,19 @@ mvn clean install -pl .,helloword
 cd -
 
 ## Creating local repo to be injected
-mkdir -p /tmp/artifacts/m2
+TMP_DIR='/tmp'
+mkdir -p "${TMP_DIR}"/artifacts/m2
 
-mkdir -p /tmp/artifacts/m2/org/wildfly/quickstarts/quickstart-parent/
-cp -r ~/.m2/repository/org/wildfly/quickstarts/quickstart-parent/* /tmp/artifacts/m2/org/wildfly/quickstarts/quickstart-parent/
-mkdir -p /tmp/artifacts/m2/org/wildfly/quickstarts/helloworld
-cp -r ~/.m2/repository/org/wildfly/quickstarts/helloworld/* /tmp/artifacts/m2/org/wildfly/quickstarts/helloworld
-mkdir -p /tmp/artifacts/m2/org/wildfly/bom/
-cp -r ~/.m2/repository/org/wildfly/bom/* /tmp/artifacts/m2/org/wildfly/bom/
+mkdir -p "${TMP_DIR}"/artifacts/m2/org/wildfly/quickstarts/quickstart-parent/
+cp -r ~/.m2/repository/org/wildfly/quickstarts/quickstart-parent/* "${TMP_DIR}"/artifacts/m2/org/wildfly/quickstarts/quickstart-parent/
+mkdir -p "${TMP_DIR}"/artifacts/m2/org/wildfly/quickstarts/helloworld
+cp -r ~/.m2/repository/org/wildfly/quickstarts/helloworld/* "${TMP_DIR}"/artifacts/m2/org/wildfly/quickstarts/helloworld
+mkdir -p "${TMP_DIR}"/artifacts/m2/org/wildfly/bom/
+cp -r ~/.m2/repository/org/wildfly/bom/* "${TMP_DIR}"/artifacts/m2/org/wildfly/bom/
 
 # optionally speeding-up the OpenShift build process as we download here
 cd quickstarts
-mvn clean install -Dmaven.repo.local=/tmp/artifacts/m2 -pl .,helloworld -Dmaven.repo.local=/tmp/artifacts/m2
+mvn clean install -Dmaven.repo.local="${TMP_DIR}"/artifacts/m2 -pl .,helloworld
 ----
 
 When repository is filled with the built `-SNAPSHOT` artifacts we can push
