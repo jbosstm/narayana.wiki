@@ -112,7 +112,7 @@ export THE_IMAGE=quay.io/wildfly/wildfly-centos7:latest
 podman pull $THE_IMAGE
 # podman rm build_container
 podman create --name build_container $THE_IMAGE
-cd /tmp
+cd "${TMP_DIR}" # cd /tmp
 # a 'cp' workaround to define owner of the copied files in the container
 tar -cf - artifacts --mode u=+rwx,g=+rwx,o=+rwx --owner jboss:185 --group jboss:185 | podman cp --extract - build_container:/tmp/
 podman commit build_container default-route-openshift-image-registry.apps-crc.testing/$(oc project -q)/wildfly:latest
