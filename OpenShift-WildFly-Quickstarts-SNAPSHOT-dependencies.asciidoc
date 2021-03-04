@@ -1,4 +1,4 @@
-= How to build WildFly quickstart docker image in SNAPSHOT version
+= How to build WildFly quickstart docker/podman image in SNAPSHOT version
 
 The WildFly images uses s2i. They expect to configure a github repository
 which will be taken and build in OpenShift environment.
@@ -62,7 +62,7 @@ Could not find artifact org.wildfly.quickstarts:quickstart-parent:pom:23.0.0.Fin
 in central (https://repo1.maven.org/maven2) and 'parent.relativePath' points at wrong local POM @ line 21, column 13
 ----
 
-Let's inject the maven repository to docker image.
+Let's inject the maven repository to docker/podman image.
 First we need the mave repository, second updating the base image,
 third pushing it as a new image to _wildfly_ _ImageStream_.
 
@@ -111,7 +111,7 @@ export THE_IMAGE=quay.io/wildfly/wildfly-centos7:latest
 podman pull $THE_IMAGE
 podman create --name build_container $THE_IMAGE
 cd /tmp
-tar -cf - artifacts --mode u=+rwx,g=+rwx,o=+rwx --owner jboss:185 --group jboss:185 | docker cp --extract - build_container:/tmp/
+tar -cf - artifacts --mode u=+rwx,g=+rwx,o=+rwx --owner jboss:185 --group jboss:185 | podman cp --extract - build_container:/tmp/
 podman commit build_container default-route-openshift-image-registry.apps-crc.testing/$(oc project -q)/wildfly:latest
 
 # let's push to CRC registry
