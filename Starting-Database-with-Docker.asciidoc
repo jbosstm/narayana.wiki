@@ -9,15 +9,16 @@ docker run -d -p 5432:5432 --name pgdemodb --rm -v $(pwd)/init.sql:/docker-entry
     -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=test postgres:11
 ----
 
-To setup database with another user could be done e.g. with
+For creationg a new database and user following set of commands could be used
 
 [source,sh]
------
-docker ps
-doker exec -it 99ff8a3fc9e9 bash
+----
+doker exec -it pgdemodb bash
+# inside of the container
 createdb --username test test2
 createuser --username test test2
 psql test2 test2
+# SQL command to setup the password for the created user
 ##    ALTER USER test2 WITH PASSWORD 'test2'; 
 ----
 
@@ -52,10 +53,10 @@ GRANT ALL privileges ON test.* TO 'test'@localhost;
 FLUSH PRIVILEGES;
 CREATE TABLE test ( id smallint unsigned not null auto_increment, name varchar(20) not null, constraint pk_example primary key (id) );
 " EOF
------
+----
 
 [source,sh]
------
+----
 docker run -t --rm --name maria -p 3306:3306 -v /tmp/mariadb.sql:/docker-entrypoint-initdb.d/test.sql -eMARIADB_ROOT_PASSWORD=mypassword \
     mariadb/server:10.3
 # docker kill maria
