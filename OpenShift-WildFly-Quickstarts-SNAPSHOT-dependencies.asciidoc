@@ -63,8 +63,8 @@ in central (https://repo1.maven.org/maven2) and 'parent.relativePath' points at 
 ----
 
 Let's inject the maven repository to docker/podman image.
-First we need the mave repository, second updating the base image,
-third pushing it as a new image to _wildfly_ _ImageStream_.
+First we need the maven repository, second updating the base image,
+third pushing the created image as a new image to _wildfly_ _ImageStream_.
 
 [source,sh]
 ----
