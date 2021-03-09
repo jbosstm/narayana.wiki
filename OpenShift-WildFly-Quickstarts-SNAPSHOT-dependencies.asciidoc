@@ -109,6 +109,7 @@ it to the base image.
 ----
 # verify the image name with exploring the ImageStream (e.g. oc describe is wildfly | grep 'tagged from')
 export THE_IMAGE=quay.io/wildfly/wildfly-centos7:latest
+# export THE_IMAGE=registry-proxy.engineering.redhat.com/rh-osbs/jboss-eap-7-tech-preview-eap74-openjdk11-openshift-rhel8:7.4.0.Beta-4
 podman pull $THE_IMAGE
 # podman rm build_container
 podman create --name build_container $THE_IMAGE
