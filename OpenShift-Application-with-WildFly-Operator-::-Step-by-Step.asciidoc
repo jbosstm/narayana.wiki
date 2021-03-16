@@ -1,6 +1,6 @@
 Describing steps to deploy an application with WildFly (or WildFly bootable jar) to OpenShift. For starting the OpenShift on localhost check first the guide on link:../wiki/OpenShift-WildFly-Operator-::-Step-by-Step[WildFly Operator].
 
-This article expects you running an example from https://github.com/ochaloup/wildfly-jar-maven-plugin/tree/xa-transaction-example/examples/transactions-xa.
+This article **expects** you running an example from https://github.com/ochaloup/wildfly-jar-maven-plugin/tree/xa-transaction-example/examples/transactions-xa.
 
 == OpenShift WildFly S2I image deployment
 
@@ -14,6 +14,7 @@ NOTE: We cannot use the simple `new-app` command as we need to permit XA transac
 [source,sh]
 ----
 # using username/password as 'admin/admin' with database 'sampledb'
+# https://github.com/ochaloup/wildfly-jar-maven-plugin/blob/6b5c47132e4a0c27b066faa99846d59ab9b36b5c/examples/transactions-xa/config/postgresql.deployment.yaml
 oc create -f config/postgresql.deployment.yaml
 ----
 +
