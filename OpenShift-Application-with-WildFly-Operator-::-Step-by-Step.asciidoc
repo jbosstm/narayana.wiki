@@ -5,7 +5,7 @@ This article **expects** you running an example from https://github.com/ochaloup
 == OpenShift WildFly S2I image deployment
 
 * Start the WildFly Operator on OpenShift (see https://github.com/wildfly/wildfly-operator/)
-* Start the PostgreSQL on OpenShift
+* [[start_postgresql]]Start the PostgreSQL on OpenShift
 +
 NOTE: We cannot use the simple `new-app` command as we need to permit XA transactions
       with `max-prepared-transactions`. The args of command is used for it in PostgreSQL image. +
@@ -97,7 +97,7 @@ oc patch wildflyserver transactions-xa \
 == OpenShift WildFly bootable jar
 
 * Start the WildFly Operator on OpenShift (see https://github.com/wildfly/wildfly-operator/)
-* <<_start_the_postgresql_, Start the PostgreSQL>> on OpenShift
+* <<start_postgresql, Start the PostgreSQL>> on OpenShift
 * * Import the bare OpenJDK 11 image to run the Java application (ie. bootable jar)
 +
 [source,sh]
