@@ -111,7 +111,12 @@ sed -i "s|quay.io/wildfly/wildfly-operator:latest|image-registry.openshift-image
 # oc login -u kubeadmin -p ${KUBEADMIN_PASSWORD}  https://api.crc.testing:6443
 ./build/run-openshift.sh
 # oc login -u developer -p developer https://api.crc.testing:6443
+
+# Bootable JAR
 oc create -f $GOPATH/src/github.com/wildfly/wildfly-operator/deploy/crds/quickstart-bootable-jar-cr.yaml
+
+# WildFly Operator Quickstart
+oc create -f $GOPATH/src/github.com/wildfly/wildfly-operator/deploy/crds/quickstart-cr.yaml
 ----
 +
 * When running it could be time to verify what we have configured for the bootable WildFly jar
