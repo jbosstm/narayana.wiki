@@ -79,7 +79,8 @@ oc policy add-role-to-user view system:serviceaccount:$(oc project -q):default -
 +
 [NOTE]
 ====
-The `transactions-xa-cr.yaml` file can be adjusted to form of OpenShift template and parametrized as you need need on the fly.
+The `transactions-xa-cr.yaml` file can be adjusted to form of OpenShift template
+and parametrized as you need need on the fly.
 The template content is like
 
 [source,yaml]
