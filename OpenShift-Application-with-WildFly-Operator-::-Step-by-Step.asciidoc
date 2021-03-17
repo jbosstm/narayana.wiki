@@ -77,6 +77,54 @@ oc policy add-role-to-user view system:serviceaccount:$(oc project -q):default -
 ----
 ====
 +
+[NOTE]
+====
+The `transactions-xa-cr.yaml` file can be adjusted to form of OpenShift template and parametrized as you need need on the fly.
+The template content is like
+
+[source,yaml]
+----
+cat > /tmp/operator-template-cr.yaml <<EOF
+# OpenShift template for crating WildFlyServer object parametrized by application image
+apiVersion: v1
+kind: Template
+metadata:
+  name: wfly-operator-template
+  annotations:
+    description: "Starting WildFlyOperator application"
+    tags: "wildfly,operator,application"
+parameters:
+  - description: Application name
+    name: APPLICATION_NAME
+    value: transactions-xa
+  - description: S2I built application image
+    name: APPLICATION_IMAGE
+    value: image-registry.openshift-image-registry.svc:5000/mywfly/transactions-xa:latest
+labels:
+  template: "wildfly-operator-application-template"
+objects:
+  - apiVersion: wildfly.org/v1alpha1
+    kind: WildFlyServer
+    metadata:
+      name: ${APPLICATION_NAME}
+    spec:
+      applicationImage: ${APPLICATION_IMAGE}
+      replicas: 1
+      # false as running with standalone WildFly
+      bootableJar: false
+EOF
+----
+
+Creating of the application is with
+
+[source,sh]
+----
+oc process -n $(oc project -q) -f /tmp/operator-template-cr.yaml \
+      -p APPLICATION_IMAGE=image-registry.openshift-image-registry.svc:5000/$(oc project -q)/simple-war -p APPLICATION_NAME=simple-war \
+  | oc create -f -
+----
+====
++
 * Verification on running application
 +
 [source,sh]
