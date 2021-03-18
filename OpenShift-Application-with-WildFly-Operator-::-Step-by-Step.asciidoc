@@ -106,9 +106,9 @@ objects:
   - apiVersion: wildfly.org/v1alpha1
     kind: WildFlyServer
     metadata:
-      name: ${APPLICATION_NAME}
+      name: \${APPLICATION_NAME}
     spec:
-      applicationImage: ${APPLICATION_IMAGE}
+      applicationImage: \${APPLICATION_IMAGE}
       replicas: 1
       # false as running with standalone WildFly
       bootableJar: false
