@@ -62,7 +62,7 @@ For the release would be successful your environment has to satisfy several prec
 * be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm), ie. for https://id.docker.com
   - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm (`docker login docker.io` is executed)
   - be sure to have a running docker daemon (you may use `systemctl start docker`) or have `docker` command being aliased from `podman`
-* use Python 2 as the release scripts are written for version `2`. It's possible to [https://stackoverflow.com/questions/7237415/python-2-instead-of-python-3-as-the-temporary-default-python](temporarily switch) to version 2 with `virtualenv -p /usr/bin/python2.7 --distribute /tmp/temp-python; source /tmp/temp-python/bin/activate`
+* use Python 2 as the release scripts are written for version `2`. It's possible to [temporarily switch](https://stackoverflow.com/questions/7237415/python-2-instead-of-python-3-as-the-temporary-default-python) to version 2 with `virtualenv -p /usr/bin/python2.7 --distribute /tmp/temp-python; source /tmp/temp-python/bin/activate`
 
 ### Launch the release script
 
