@@ -60,8 +60,8 @@ For the release would be successful your environment has to satisfy several prec
 > `gem install haml:4.0.5; gem install asciidoctor:1.5.2; gem install mime-types:2.1; gem install rest-client:1.7.2; gem install listen:2.7.1; gem install rack:1.5.2; gem install git:1.2.6; gem install guard:2.13.0; gem install guard-livereload:2.1.2; gem install logging:2.0; gem install oga:1.3; gem install parallel:1.1.2`
 
 * be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm), ie. for https://id.docker.com
-  - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm
-* be sure to have a running docker daemon (you may use `systemctl start docker`) or have `docker` command being aliased from `podman`
+  - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm (`docker login docker.io` is executed)
+  - be sure to have a running docker daemon (you may use `systemctl start docker`) or have `docker` command being aliased from `podman`
 
 ### Launch the release script
 
