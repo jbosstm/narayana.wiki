@@ -32,7 +32,8 @@ For the release would be successful your environment has to satisfy several prec
   <password>[password for jboss nexus connection]</password> <!-- same to developers.redhat.com -->
 </server>
 ```
-* find out your `username` and `password` to login to [Red Hat JBoss jira at issues.redhat.com](https://issues.redhat.com)
+* find out your `username` and `password` to login to [Red Hat JBoss jira at issues.redhat.com](https://issues.redhat.com),
+  you will logged in http://sso.redhat.com
 * the repository that you process with the release has to define `upstream` remote
   - when you doing brand new clone of the repository you can do with `git clone https://github.com/jbosstm/narayana.git -o upstream narayana-release`
   - when you use existing repository folder you can do with `git remote add upstream https://github.com/jbosstm/narayana.git; git fetch upstream; git reset --hard upstream/master`
@@ -44,7 +45,10 @@ For the release would be successful your environment has to satisfy several prec
 
 > **_NOTE_:** as a starting point you may try to use
 >
-> `yum groupinstall -y development-tools; yum install -y rake ruby-devel libxslt-devel gcc-c++` 
+> `yum groupinstall -y development-tools`
+>
+> `yum install -y rake ruby-devel libxslt-devel gcc-c++ gem`
+>
 > `gem install awestruct bundler compass htmlcompressor uglifier cssminify`
 > 
 > I experienced some failures and installing of these gems helped me:
@@ -55,7 +59,8 @@ For the release would be successful your environment has to satisfy several prec
 >
 > `gem install haml:4.0.5; gem install asciidoctor:1.5.2; gem install mime-types:2.1; gem install rest-client:1.7.2; gem install listen:2.7.1; gem install rack:1.5.2; gem install git:1.2.6; gem install guard:2.13.0; gem install guard-livereload:2.1.2; gem install logging:2.0; gem install oga:1.3; gem install parallel:1.1.2`
 
-* be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm) (plus you need a permission to do that push)
+* be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm), ie. for https://id.docker.com
+** plus you need a permission to do that push
 * be sure to have a running docker daemon (you may use `systemctl start docker`)
 
 ### Launch the release script
