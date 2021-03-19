@@ -62,6 +62,7 @@ For the release would be successful your environment has to satisfy several prec
 * be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm), ie. for https://id.docker.com
   - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm (`docker login docker.io` is executed)
   - be sure to have a running docker daemon (you may use `systemctl start docker`) or have `docker` command being aliased from `podman`
+* use Python 2 as the release scripts are written for version `2`. It's possible to [https://stackoverflow.com/questions/7237415/python-2-instead-of-python-3-as-the-temporary-default-python](temporarily switch) to version 2 with `virtualenv -p /usr/bin/python2.7 --distribute /tmp/temp-python; source /tmp/temp-python/bin/activate`
 
 ### Launch the release script
 
@@ -90,6 +91,7 @@ This does not apply for [maintenance branches](../wiki/Creating-a-maintenance-br
 
 * Email jbossts-announce@lists.jboss.org with the text from [https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing](https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing)
 * Using Tweetdeck as the [narayana_io](https://twitter.com/narayana_io/) publish a tweet like: _Narayana on Twitter: "Narayana https://t.co/Bhl82qsE3g released - find out more at https://t.co/BTTOC7lrCR #narayanaio"_
+* Release notes are deduced from Jira at page https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin%3Arelease-page
 
 ## Release Narayana *4.17* branch
 
