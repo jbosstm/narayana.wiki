@@ -47,17 +47,13 @@ For the release would be successful your environment has to satisfy several prec
 >
 > `yum groupinstall -y development-tools`
 >
-> `yum install -y rake ruby-devel libxslt-devel gcc-c++ gem`
+> `yum install -y rake ruby-devel libxslt-devel gcc-c++ gem nodejs`
 >
+> As non root user then install gems. The second list of them could be part of the awestruct dependencies (not sure though)
+> 
 > `gem install awestruct bundler compass htmlcompressor uglifier cssminify`
 > 
-> I experienced some failures and installing of these gems helped me:
->
-> `gem install haml mime-types rest-client rack git guard guard-livereload logging oga parallel asciidoctor` (some of them could be just part of the awestruct dependencies)
->
-> The following versions worked for me in particular:
->
-> `gem install haml:4.0.5; gem install asciidoctor:1.5.2; gem install mime-types:2.1; gem install rest-client:1.7.2; gem install listen:2.7.1; gem install rack:1.5.2; gem install git:1.2.6; gem install guard:2.13.0; gem install guard-livereload:2.1.2; gem install logging:2.0; gem install oga:1.3; gem install parallel:1.1.2`
+> `gem install haml mime-types rest-client rack git guard guard-livereload logging oga parallel asciidoctor`
 
 * be sure to know the password and username for `id.docker.com` as the release process will push the lra docker images to [https://hub.docker.com/u/jbosstm](https://hub.docker.com/u/jbosstm), ie. for https://id.docker.com
   - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm (`docker login docker.io` is executed)
