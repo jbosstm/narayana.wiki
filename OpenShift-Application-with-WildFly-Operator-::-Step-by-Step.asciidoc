@@ -22,7 +22,6 @@ oc create -f \
 #  from wildfly quickstarts
 oc create -f \
  https://raw.githubusercontent.com/wildfly/quickstart/23.0.0.Final/ejb-txn-remote-call/client/extensions/postgresql.deployment.yaml
-https://github.com/ochaloup/wildfly-jar-maven-plugin/blob/6b5c47132e4a0c27b066faa99846d59ab9b36b5c/examples/transactions-xa/config/postgresql.deployment.yaml
 ----
 +
 * Configure the WildFly image stream
