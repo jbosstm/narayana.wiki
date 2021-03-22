@@ -14,8 +14,15 @@ NOTE: We cannot use the simple `new-app` command as we need to permit XA transac
 [source,sh]
 ----
 # using username/password as 'admin/admin' with database 'sampledb'
-# https://github.com/ochaloup/wildfly-jar-maven-plugin/blob/6b5c47132e4a0c27b066faa99846d59ab9b36b5c/examples/transactions-xa/config/postgresql.deployment.yaml
 oc create -f config/postgresql.deployment.yaml
+
+# from transaction-xa example
+oc create -f \
+  https://raw.githubusercontent.com/ochaloup/wildfly-jar-maven-plugin/6b5c47132e4a0c27b066faa99846d59ab9b36b5c/examples/transactions-xa/config/postgresql.deployment.yaml
+#  from wildfly quickstarts
+oc create -f \
+ https://raw.githubusercontent.com/wildfly/quickstart/23.0.0.Final/ejb-txn-remote-call/client/extensions/postgresql.deployment.yaml
+https://github.com/ochaloup/wildfly-jar-maven-plugin/blob/6b5c47132e4a0c27b066faa99846d59ab9b36b5c/examples/transactions-xa/config/postgresql.deployment.yaml
 ----
 +
 * Configure the WildFly image stream
