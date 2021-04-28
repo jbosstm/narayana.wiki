@@ -2,7 +2,7 @@ How to get running WildFly Operator on OpenShift CRC on localhost and how to bui
 
 == Running CodeReady Containers (OpenShift on localhost)
 
-* Download CodeReady Containers: https://cloud.redhat.com/openshift/install/crc/installer-provisioned and unpack
+* Download CodeReady Containers: https://cloud.redhat.com/openshift/create/local and unpack
 * `crc setup`
 * `crc start`
 ** copy the pull secret and provide it to command `crc start` (see the side for `Copy pull secret`)
