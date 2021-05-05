@@ -22,7 +22,8 @@ For the release would be successful your environment has to satisfy several prec
 
 ### Prerequisite before starting the shell script
 
-* ensure you are using JDK8 (check `$JAVA_HOME` and `java -version`)
+* ensure you are using JDK8 (`java -version`)
+* ensure you've set up the `$JAVA_HOME` (needed by idlj generation)
 * ensure you have permissions to push to Narayana artifacts to [https://repository.jboss.org/nexus](https://repository.jboss.org/nexus)
 * the maven setup has to have defined credentials to [jboss nexus](https://repository.jboss.org/nexus) access which are bound to server with id `jboss-releases-repository`. This can be setup in the `~/.m2/settings.xml` containing definition
 ```
