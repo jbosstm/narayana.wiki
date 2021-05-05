@@ -12,7 +12,7 @@ The `scm` element contains several configuration sub-elements. The important one
 For the https://maven.apache.org/scm/git.html[git implementation] it's good to use one via https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh[ssh connection]. Then the push is automatic without asking the username/password as the ssh key is used. For example it could be like `<developerConnection>scm:git:git@github.com:jbosstm/narayana-checkstyle-config.git</developerConnection>`.
 
 [source,xml]
-.SCM element example
+.Example configuration of `<scm>`
 ----
 <scm>
   <connection>scm:git:https://github.com/jbosstm/narayana-checkstyle-config.git</connection>
@@ -21,3 +21,44 @@ For the https://maven.apache.org/scm/git.html[git implementation] it's good to u
   <tag>HEAD</tag>
 </scm>
 ----
+
+=== Configure `distributionManagement`
+
+This elements defines where to push the release when `release:perform` is launched. We use the Red Hat Nexus instance. For an easy release it's needed that the `repository` `id` in `pom.xml` corresponds with configuration in `~/.m2/settings.xml` where the credentials to connect to the Nexus are saved.
+
+[source,xml]
+.settings.xml configuration with credentials and the `<id>`
+----
+<server>
+  <id>jboss-releases-repository</id>
+  <username>[username]</username>
+  <password>[password for jboss nexus connection]</password> <!-- same to developers.redhat.com -->
+</server>
+----
+
+[source,xml]
+.Example configuration of `<distributionManagement>`
+----
+<distributionManagement>
+  <repository>
+    <id>jboss-releases-repository</id>
+    <name>JBoss Release Repository</name>
+    <url>https://repository.jboss.org/nexus/service/local/staging/deploy/maven2/</url>
+  </repository>
+</distributionManagement>
+----
+
+=== Other necessary elements
+
+The Red Hat nexus requires several elements for the released artifacts can be `closed` and `promoted`. The required elements are - besides others necessary for the `mvn install` to work (see https://github.com/jbosstm/narayana-checkstyle-config/blob/1.0.1.Final/pom.xml#L15[example]).
+
+* `<url>`
+* `<description>`
+* `<license>`
+* `<developer>`
+
+[NOTE]
+====
+Otherwise you can get errors when viewing the Nexus staging area like
+`failureMessage	Invalid POM: /io/narayana/narayana-checkstyle-config/1.0.0.Final/narayana-checkstyle-config-1.0.0.Final.pom: Project description missing, Project URL missing, Developer information missing`
+====
