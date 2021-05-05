@@ -1,0 +1,23 @@
+For some smaller project in the Narayana "fleet" (https://github.com/jbosstm/narayana-checkstyle-config[narayana-checkstyle-config], https://github.com/jbosstm/narayana-openshift-tools[narayana-openshift-tools]) we started to use the https://maven.apache.org/maven-release/maven-release-plugin/[`Maven Release Plugin`] to get the project released. This short article shows how to proceed and adds some context.
+
+== 1) `pom.xml` preparation
+
+Before the release is done the project's `pom.xml` has to be prepared with several requirements.
+The release plugin uses the `<distributionManagement>` element to know where to deploy the artifacts and the `<scm>` element to know where to push the `tag` and the release changes in `pom.xml`.
+
+=== Configure `scm`
+
+The `scm` element contains several configuration sub-elements. The important one for the tagging and pushing is the `developerConnection` which is used to push the `pom.xml` changes during `release:prepare`.
+
+For the https://maven.apache.org/scm/git.html[git implementation] it's good to use one via https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh[ssh connection]. Then the push is automatic without asking the username/password as the ssh key is used. For example it could be like `<developerConnection>scm:git:git@github.com:jbosstm/narayana-checkstyle-config.git</developerConnection>`.
+
+[source,xml]
+.SCM element example
+----
+<scm>
+  <connection>scm:git:https://github.com/jbosstm/narayana-checkstyle-config.git</connection>
+  <url>https://github.com/jbosstm/narayana-checkstyle-config</url>
+  <developerConnection>scm:git:git@github.com:jbosstm/narayana-checkstyle-config.git</developerConnection>
+  <tag>HEAD</tag>
+</scm>
+----
