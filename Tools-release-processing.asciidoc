@@ -62,3 +62,39 @@ The Red Hat nexus requires several elements for the released artifacts can be `c
 Otherwise you can get errors when viewing the Nexus staging area like
 `failureMessage	Invalid POM: /io/narayana/narayana-checkstyle-config/1.0.0.Final/narayana-checkstyle-config-1.0.0.Final.pom: Project description missing, Project URL missing, Developer information missing`
 ====
+
+== 2) Performing the release
+
+=== `mvn:release` commands
+
+The release is done in few steps
+
+* verification that the local state of the git repository corresponds to upstream
++
+you can use commands like `git checkout main; git fetch upstream main; git rebase upstream/main; git push upstream main`
++
+* `mvn javadoc:javadoc`
++
+verification that there won’t be any javadoc errors during `release:perform`
++
+* `mvn release:clean`
++
+preparation step to clean some potential previous release attempts
++
+* `mvn release:prepare`
++
+the Maven will ask you to 3 questions - what is the artifact version to be released (e.g. `1.0.0.Final`), what is the `scm/git` tag which will be created and pushed to "github" (e.g. `1.0.0.Final`), what is the name of the next Maven SNAPSHOT version (e.g. `1.0.1.Final-SNAPSHOT`). When the command is processed then your git history is enriched with two commits - https://github.com/jbosstm/narayana-checkstyle-config/commit/62e49b6f7ceaa8d3d14ac2fa0dcc62282dbaba1f[`&#91;maven-release-plugin&#93; prepare release 1.0.0.Final`] and https://github.com/jbosstm/narayana-checkstyle-config/commit/28a27a0099b8224d7edcca834a5a0fc60cc9cfc0[`&#91;maven-release-plugin&#93; prepare for next development iteration`]. Plus, the git tag (e.g. `1.0.0.Final`) is created and pushed to github. The information from `<scm>` tag and `<developerConnection>` is used.
++
+* `mvn release:perform`
++
+Publishing the artifacts to Nexus. Data from `<repository>` tag is used.
+
+=== Processing at Nexus
+
+The Nexus artifacts are not automatically released. They are placed under Staging - https://repository.jboss.org/nexus/index.html#stagingRepositories and it's needed to find the release and `close` it and then `promote` it.
+
+When the artifacts are released then go to the https://repository.jboss.org/nexus/[Nexus Staging Repositories] tab and orde by `Updated`. One of the last items should be our release. Mark it and do `Close` action and if processed fine then `Promote` action.
+
+=== Sync the Nexus release with Maven Central
+
+The synchronization of artifacts from Red Hat Nexus is automatic and has to be permitted by Nexus's administrators. When the project/artifact is not synced then a new https://issues.redhat.com/browse/NEXUS-172[NEXUS issue] has to be created.
