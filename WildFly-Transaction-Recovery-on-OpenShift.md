@@ -1,0 +1,1 @@
+This document aims to summarize ideas and implementation details on Narayana transaction recovery that we use when running as WildFly component on OpenShift platform.
