@@ -10,14 +10,28 @@ If the Narayana object store disappears then there is no record on what was deci
 
 == Narayana requirements
 
-For Narayana being correct on decision to commit or to rollback and for driving this intention it requires three things
+For Narayana recovery manager being able to correctly decide to commit or to rollback and to process this intention it requires following things
 
 * access to the Narayana object store
 * ability to contact the remote resource (database)
 * ensuring unique identity of a started Narayana manager instance
+* ensuring stable hostname/IP address (when remote transaction context propagation is in play)
 
 [NOTE]
 ====
 In current Narayana version (`5.11.2.Final`) the Narayana object store may be stored at filesystem or in a database (accessed via JDBC)
 ====
-====
+
+=== Narayana object store
+
+Existence and the content of the Narayana object store defines whether to commit or rollback. If object store contains and the remote resource transaction log contains the record about the XA transaction then the XA transaction will be committed. If only object store contains the record then the information is printed to `server.log` and the record is ignored. When only the remote resource transaction log contains the record then the XA transaction is rolled-back.
+
+=== Contacting the remote resource
+
+Ability to contact remote resource defines if the remote resource log store will be cleared and if the data changes, that could block other operations at the resources, are finished and locks are released.
+
+=== Unique identity
+
+Identity of the recovery manager ensures that the recovery manager does not roll-back records in the resource transaction log when it was not the creator of the record. Let's imagine situation that two Narayana manager accesses the same database. First manager creates an XA transaction and processes with the prepare. At that time the first Narayana object store and the remote resource transaction log contains a preapred (in-doubt) transaction record. If everything goes in order then the first Narayana commits the XA transaction. But if in the same time the second Narayana recovery manager accesses the transaction log of the database it can see there is an unfinised prepared record. The second Narayana can see it knows nothing about such XA transaction (no record in second Narayana object store) and it will command to rollback it. That way we got an inconsistency.
+
+For this would not happen the recovery manager is permitted to roll-back the record in the remote resource transaction log only when the `transaction identifier` matches. When WildFly is started, it sets the https://docs.wildfly.org/23/wildscribe/subsystem/transactions/index.html#attr-node-identifier[transaction identifier]. This identifier is saved into every XA trasaction record (in Narayana object store and in remote resource transaction log). Recovery manager then https://docs.oracle.com/javaee/7/api/javax/transaction/xa/XAResource.html#recover-int-[loads] all in-doubt records from the remote resource and https://github.com/jbosstm/narayana/blob/5.11.2.Final/ArjunaJTA/jta/classes/com/arjuna/ats/internal/jta/recovery/arjunacore/NodeNameXAResourceOrphanFilter.java#L72[filters] only those which matches the node identifer.
