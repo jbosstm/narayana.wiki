@@ -70,7 +70,7 @@ WARN: the limitation is that transactions which run the remote transaction conte
 * s2i script which launch the app server: https://github.com/jboss-container-images/jboss-eap-modules/blob/7.3.x/jboss/container/eap/launch/added/openshift-launch.sh#L56
 * s2i recovery script: https://github.com/jboss-container-images/jboss-eap-modules/blob/7.3.x/os-eap-txnrecovery/bash/added/partitionPV.sh
 * to build the EAP image: https://docs.google.com/document/d/123lvasGDg65KBfRW1G_HC261uQ6QVjIWZ_R1V0iDrKw/edit#heading=h.4b26xmtt6uhd
-* work with MiniShift: 
+* work with MiniShift (3.x localy): https://github.com/jbosstm/narayana/wiki/Notes-on-CRC-and-Minishift
 
 === OpenShift 4.x / WildFly Operator
 
