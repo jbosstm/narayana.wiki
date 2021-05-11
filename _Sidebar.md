@@ -16,5 +16,6 @@ Installation guides
 Misc
 
 * [docker DB commands](../wiki/Starting-Database-with-Docker)
+* [notes on CRC/MiniShift](../wiki/Notes-on-CRC-and-Minishift)
 * [LRA API notes](../wiki/Narayana-LRA-API-Notes)
 * [WFLY Txn recovery on OpenShift](../wiki/WildFly-Transaction-Recovery-on-OpenShift)
