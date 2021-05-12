@@ -17,7 +17,7 @@ For Narayana recovery manager being able to correctly decide to commit or to rol
 
 [NOTE]
 ====
-In current Narayana version (`5.11.2.Final`) the Narayana object store may be stored at filesystem or in a database (accessed via JDBC)
+Narayana (current version `5.11.2.Final`) may store transactions at filesystem or in a database (accessed via JDBC).
 ====
 
 === Narayana object store
@@ -43,21 +43,25 @@ When the transaction is started the WildFly saves data on what's the remote addr
 
 == On process to solve the pod removal
 
-When the pod is removed we need to be able to access the Narayana object store, have the same configuration to be able to connect to remote resource, be aware of `node identifier` used and in case run the pod with the same hostname/IP address. Then we can run the recovery manager and waits for clearing the Narayana object store and the remote resource transaction log.
+When the pod should be removed we need to be able to access the Narayana object store, have the same configuration to be able to connect to remote resource, be aware of `node identifier` and in case run the pod with with stable hostname/IP address.
+Recovery manager is then capable to clear the Narayana object store and the remote resource transaction logs.
 
-If done and both are clear then the pod and the storage can be destroyed.
+If done and all is clear then the pod and the storage can be destroyed.
 
 == Implementations
 
 We have two different implementations of the process above.
 
-The first is used for OpenShift 3.x, it's a bash and python scripts that are part of the `s2i` scripts. The second is for Openshift 4.x, it's part of the WildFly Operator (in golang, if it's not rewritten to Java/Quarkus).
+* OpenShift 3.x, it's a bash and python scripts that are part of the `s2i` scripts
+* Openshift 4.x, it's part of the WildFly Operator, in golang
 
 === OpenShift 3.x / s2i scripts
 
-The solution for OpenShift 3.x is based on a template (https://github.com/jboss-container-images/jboss-eap-7-openshift-image/blob/7.2.x/templates/eap72-tx-recovery-s2i.json) which configures two `DeploymentConfig`s. First `DeploymentConfig` configures the application and the second `DeploymentConfig` configures a recovery pod (a migration pod) which runs alongside of the main application. Important prerequisite is that both `DeploymentConfig`s (i.e. all started pods) have access to the shared Narayana object store. That could be achieved with a database or with a shared `PersistentVolume` (the volume can be read and written by any pod, any pod may access data of any other pod).
+The solution for OpenShift 3.x is based on a template (https://github.com/jboss-container-images/jboss-eap-7-openshift-image/blob/7.2.x/templates/eap72-tx-recovery-s2i.json) which configures two `DeploymentConfig`s. First `DeploymentConfig` configures the application and the second `DeploymentConfig` configures a recovery pod (a migration pod) which runs alongside of the application.
 
-The highlevel process is that when the `DeploymentConfig` starts a pod the pod saves a descriptor with it's `node identifier` at shared volume or to database. When it's scaled-down then the application pod is removed. The alongside running recovery pod detects orphaned Narayana object store. Detection works with contacting OpenShift API and listing all running pods. The recovery pod finds the `node identifer` from the orphaned descriptor. Then it starts a application server capable to contact the remote resources (prerequisite: the second `DeploymentConfig` has the same configuration as the first `DeploymentConfig`). The app server will be started with the orphaned Narayana object store.
+Important prerequisite is that both `DeploymentConfig`s (all started pods) have access to the shared Narayana object store. That could be a database or a shared `PersistentVolume` (the volume can be read and written by any pod).
+
+The high level process is that when the `DeploymentConfig` starts a pod the pod saves a descriptor with it's `node identifier` at shared volume. When it is scaled-down then the application pod is removed. The alongside running recovery pod detects orphaned store. Detection works on contacting Kubernetes/OpenShift API, listing all running pods. The recovery pod finds the `node identifer` from the orphaned descriptor. The recovery pod starts the application server capable to contact the remote resources (prerequisite: the second `DeploymentConfig` has the same configuration as the first `DeploymentConfig`). The app server will be started and recovery will be forced to finish in-doubt transactions.
 
 WARN: the limitation is that transactions which run the remote transaction context propagation cannot be safely recovered
 
@@ -73,13 +77,13 @@ WARN: the limitation is that transactions which run the remote transaction conte
 
 === OpenShift 4.x / WildFly Operator
 
-For the OpenShift 4.x was taken a little bit different approach. We get rid of the need for shared location where Narayana object store is saved and accessed from application pod and recovery pod. We removed the need to have an additional pod for every application. We address the need for the hostname stability for EJB remoting context propagation.
+For the OpenShift 4.x was taken a little bit different approach. We get rid of the need for shared location where Narayana object store is saved. We removed the need to have an additional pod for every application. We address the need for the hostname stability for EJB remoting context propagation.
 
-For recovery would work the application server has to be managed by https://github.com/wildfly/wildfly-operator/[WildFly Operator]. The pod controller is required to be https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#using-statefulsets[`StatefulSet`] (providing persistence for volumes and network identity for the pod).
+The recovery is driven by https://github.com/wildfly/wildfly-operator/[WildFly Operator]. Any application which needs the recovery scaledown processing has to be started with it. The pod controller is https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#using-statefulsets[`StatefulSet`] now. It provides persistence for volumes and network identity for the pod.
 
 In difference from the handling in 3.x the scale down recovery processing is done on the living application pod. The application pod is not permitted to be removed from the Kubernetes/OpenShift cluster until all transactions are cleared.
 
-The process works in the similar fashion though. All the handling is controlled by WildFly Operator. When the scaledown is requested (`oc patch wildflyserver quickstart -p '[{"op":"replace", "path":"/spec/replicas", "value":0}]' --type json`) then the Operator starts the scaledown verification if all transactions are cleared. It checks if the Narayana object store is clean in the pod and it verifies if the WFTC directory is clean (WFTC processes the remote EJB transactions). When clean then the Operator asks `StatefulSet` controller to scaled down the pod. When Narayana object store is not clean then the Operator forces to run recovery and to finish the in-doubt transactions. During the time of the recovery processing the pod is removed from the {{Service}} and does not accept any new requests.
+The process works in the similar fashion though. All the handling is controlled by WildFly Operator. When the scaledown is requested (`oc patch wildflyserver quickstart -p '[{"op":"replace", "path":"/spec/replicas", "value":0}]' --type json`) then the Operator starts the scaledown verification which checks if all transactions are cleared. If the Narayana object store is clean and the WFTC directory is clean (WFTC processes the remote EJB transactions) then the Operator asks `StatefulSet` controller to scaled down the pod. When Narayana object store is not clean then the Operator forces to run recovery to finish the in-doubt transactions. During the time of the recovery is processing the pod is removed from the {{Service}} and does not accept any new requests.
 
 ==== Resources
 
