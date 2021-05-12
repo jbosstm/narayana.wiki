@@ -80,7 +80,7 @@ For recovery would work the application server has to be managed by https://gith
 
 In difference from the handling in 3.x the scale down recovery processing is done on the living application pod. The application pod is not permitted to be removed from the Kubernetes/OpenShift cluster until all transactions are cleared.
 
-The process works in the similar fashion though. All the handling is controlled by WildFly Operator. When the scaledown is requested (`oc patch wildflyserver quickstart -p '[{"op":"replace", "path":"/spec/replicas", "value":0}]' --type json`) then the Operator starts the scaledown verification if all transactions are cleared. It checks if the Narayana object store is clean in the pod and it verifies if the WFTC directory is clean (WFTC processes the remote EJB transactions).
+The process works in the similar fashion though. All the handling is controlled by WildFly Operator. When the scaledown is requested (`oc patch wildflyserver quickstart -p '[{"op":"replace", "path":"/spec/replicas", "value":0}]' --type json`) then the Operator starts the scaledown verification if all transactions are cleared. It checks if the Narayana object store is clean in the pod and it verifies if the WFTC directory is clean (WFTC processes the remote EJB transactions). When clean then the Operator asks `StatefulSet` controller to scaled down the pod. When Narayana object store is not clean then the Operator forces to run recovery and to finish the in-doubt transactions. During the time of the recovery processing the pod is removed from the {{Service}} and does not accept any new requests.
 
 ==== Resources
 
