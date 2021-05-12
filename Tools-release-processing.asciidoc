@@ -93,7 +93,8 @@ Publishing the artifacts to Nexus. Data from `<repository>` tag is used.
 
 The Nexus artifacts are not automatically released. They are placed under Staging - https://repository.jboss.org/nexus/index.html#stagingRepositories and it's needed to find the release and `close` it and then `promote` it.
 
-When the artifacts are released from your local computer with the `mvn release:perform` then(!) go to the https://repository.jboss.org/nexus/[Nexus Staging Repositories] tab and orde by `Updated`. One of the last items should be our release. Mark it and do `Close` action and if processed fine then `Promote` action.
+When the artifacts are released from your local computer with the `mvn release:perform` then(!) go to the https://repository.jboss.org/nexus/[Nexus Staging Repositories] tab. It's hand to order the listing by column `Updated`. One of the recently updated items should be our release - you can see who create the staging record and what is the project that the staging was created for.
+Mark the staging record and then do `Close` action. When processed then do `Promote` action.
 
 === Sync the Nexus release with Maven Central
 
