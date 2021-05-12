@@ -2,15 +2,13 @@ This document aims to summarize ideas and implementation details on Narayana tra
 
 == The problem
 
-The issue of running Narayana on OpenShift is that the application server may be started and stopped arbitrarily (app server is containerized and deployed inside of a pod). When the app server is stopped/killed there could be left some unfinished XA transaction records. We bother about XA transactions as the local transactions are maintained in memory and when container is stopped the timeout is capable "resolve" them with a rollback.
+OpenShift stops pods arbitrarily (app server is containerized and deployed inside of a pod), happening on `Pod` rescheduling, node failures, networking issues. When the app server is stopped/killed there could be left some unfinished XA transaction records (the recovery bothers only with XA transactions as the local transactions are maintained in memory).
 
-At time the XA transaction is prepared the record is persisted at Narayana object store and in the transaction log of the resource (database, JMS broker). If the app server stops at that particular time then the resource (database) may be blocked in other actions by existence of an uncommitted transaction log record. The resolution is to start the WildFly/application server once again and the recovery manager (a component of Narayana) will check the existence of the records at the both sides and commit the XA transaction which means removal ofthe transaction log record at the resource (in database).
-
-If the Narayana object store disappears then there is no record on what was decision of the XA transaction outcome. It's the Narayana (the transaction manager) who is the arbiter who decides to commit or to rollback.
+The XA transaction consist of a prepare and commit phases. On `prepare` a record is persisted in Narayana object store and in remote resource transaction log (it could be a database, JMS broker...). When the XA transaction is stopped then the resource hangs in prepare state. Such a pending transaction record may block other actions to be processed at data (for example database locks a row which cannot be updated until the pending transaction record is finished/removed). The usual resolution is to start the WildFly once again and the recovery manager (a component of Narayana) evaluates the existence of the records (in Narayana object store and in database) and commits the XA transaction, removing the record in database.
 
 == Narayana requirements
 
-For Narayana recovery manager being able to correctly decide to commit or to rollback and to process this intention it requires following things
+For Narayana recovery manager being able to correctly decide to commit or to rollback and to process with the decision the following thigs are required
 
 * access to the Narayana object store
 * ability to contact the remote resource (database)
@@ -24,21 +22,22 @@ In current Narayana version (`5.11.2.Final`) the Narayana object store may be st
 
 === Narayana object store
 
-Existence and the content of the Narayana object store defines whether to commit or rollback. If object store contains and the remote resource transaction log contains the record about the XA transaction then the XA transaction will be committed. If only object store contains the record then the information is printed to `server.log` and the record is ignored. When only the remote resource transaction log contains the record then the XA transaction is rolled-back.
+It's the Narayana (the transaction manager and the recovery manager) that is the arbiter deciding to commit or to rollback. If the Narayana object store disappears (is deleted) then there is no entry to discover the correct XA transaction outcome. 
+If the Narayana object store and the remote resource transaction log contains the record about the XA transaction then the XA transaction will be committed. If only the Narayana object store contains the record then warning is emitted into `server.log`. If only the remote resource transaction log contains the record then the transaction is rolled-back.
 
 === Contacting the remote resource
 
-Ability to contact remote resource defines if the remote resource log store will be cleared and if the data changes, that could block other operations at the resources, are finished and locks are released.
+Ability to contact remote resource defines if the remote resource log store will be cleared and if the data changes, that could block other operations in the resources, are finished (and locks are released).
 
 === Unique identity
 
-Identity of the recovery manager ensures that the recovery manager does not roll-back records in the resource transaction log when it was not the creator of the record. Let's imagine situation that two Narayana manager accesses the same database. First manager creates an XA transaction and processes with the prepare. At that time the first Narayana object store and the remote resource transaction log contains a preapred (in-doubt) transaction record. If everything goes in order then the first Narayana commits the XA transaction. But if in the same time the second Narayana recovery manager accesses the transaction log of the database it can see there is an unfinised prepared record. The second Narayana can see it knows nothing about such XA transaction (no record in second Narayana object store) and it will command to rollback it. That way we got an inconsistency.
+Identity of the recovery manager ensures that the recovery manager does not roll-back records in the resource transaction log when it was not the creator of the record. Let's imagine situation that two Narayana manager accesses the same database. First manager creates an XA transaction and processes with the prepare. At that time the first Narayana object store and the remote resource transaction log contains a prepared (in-doubt) transaction record. If everything goes in order then the first Narayana commits the XA transaction. But if in the same time the second Narayana recovery manager accesses the transaction log of the database it can see there is an unfinished prepared record. The second Narayana can see it knows nothing about such XA transaction (no record exists in the second Narayana object store) and it may command to rollback it. That way we got an inconsistency.
 
-For this would not happen the recovery manager is permitted to roll-back the record in the remote resource transaction log only when the `transaction identifier` matches. When WildFly is started, it sets the https://docs.wildfly.org/23/wildscribe/subsystem/transactions/index.html#attr-node-identifier[transaction identifier]. This identifier is saved into every XA trasaction record (in Narayana object store and in remote resource transaction log). Recovery manager then https://docs.oracle.com/javaee/7/api/javax/transaction/xa/XAResource.html#recover-int-[loads] all in-doubt records from the remote resource and https://github.com/jbosstm/narayana/blob/5.11.2.Final/ArjunaJTA/jta/classes/com/arjuna/ats/internal/jta/recovery/arjunacore/NodeNameXAResourceOrphanFilter.java#L72[filters] only those which matches the node identifer.
+For this would not happen the recovery manager is permitted to roll-back the record only when the `transaction identifier` matches. When WildFly is started, it sets the https://docs.wildfly.org/23/wildscribe/subsystem/transactions/index.html#attr-node-identifier[transaction identifier]. This identifier is baked into every transaction record when saved. Recovery manager then https://docs.oracle.com/javaee/7/api/javax/transaction/xa/XAResource.html#recover-int-[loads] all in-doubt records from the remote resource and https://github.com/jbosstm/narayana/blob/5.11.2.Final/ArjunaJTA/jta/classes/com/arjuna/ats/internal/jta/recovery/arjunacore/NodeNameXAResourceOrphanFilter.java#L72[filters] only those which matches the node identifier.
 
 === Stable hostname/IP address
 
-When the transaction context is propagated to a different JVM at a different node then the recovery manager accesses that remote JVM to finish the transaction. It calls the remote node and asks to commit or rollback. The remote node should not decide on its own, it should wait until the originator of the transaction decides.
+When the transaction context is propagated to a JVM on a different node then network connection is established. At commit time the remote JVM is asked to finish the transaction. The remote node cannot decide on its own, it should wait until the originator of the transaction decides on the outcome.
 
 When the transaction is started the WildFly saves data on what's the remote address of the remote JVM. When recovery manager gets into work, it loads that information and connects there. When the remote JVM changes its hostname the recovery manager is not able to contact the remote JVM and command it to finish the transaction.
 
