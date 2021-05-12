@@ -39,11 +39,11 @@ For this would not happen the recovery manager is permitted to roll-back the rec
 
 When the transaction context is propagated to a JVM on a different node then network connection is established. At commit time the remote JVM is asked to finish the transaction. The remote node cannot decide on its own, it should wait until the originator of the transaction decides on the outcome.
 
-When the transaction is started the WildFly saves data on what's the remote address of the remote JVM. When recovery manager gets into work, it loads that information and connects there. When the remote JVM changes its hostname the recovery manager is not able to contact the remote JVM and command it to finish the transaction.
+When the transaction is started the WildFly saves data on what's the remote address of the remote JVM. When recovery manager gets into work, it loads that information and connects there. When the remote JVM changes its hostname then the recovery manager is not able to contact the remote JVM.
 
 == On process to solve the pod removal
 
-When the pod is removed we need to be able to access the Narayana object store, have the same configuration to be able to connect to remote resource, be aware of `node identifer` used and in case run the pod with the same hostname/IP address. Then we can run the recovery manager and waits for clearing the Narayana object store and the remote resource transaction log.
+When the pod is removed we need to be able to access the Narayana object store, have the same configuration to be able to connect to remote resource, be aware of `node identifier` used and in case run the pod with the same hostname/IP address. Then we can run the recovery manager and waits for clearing the Narayana object store and the remote resource transaction log.
 
 If done and both are clear then the pod and the storage can be destroyed.
 
