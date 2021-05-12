@@ -79,7 +79,7 @@ WARN: the limitation is that transactions which run the remote transaction conte
 
 For the OpenShift 4.x was taken a little bit different approach. We get rid of the need for shared location where Narayana object store is saved. We removed the need to have an additional pod for every application. We address the need for the hostname stability for EJB remoting context propagation.
 
-The recovery is driven by https://github.com/wildfly/wildfly-operator/[WildFly Operator]. Any application which needs the recovery scaledown processing has to be started with it. The pod controller is https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#using-statefulsets[`StatefulSet`] now. It provides persistence for volumes and network identity for the pod.
+The recovery is driven by link:../wiki/OpenShift-WildFly-Operator-::-Step-by-Step[WildFly Operator]. Any application which needs the recovery scaledown processing has to be started with it. The pod controller is https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#using-statefulsets[`StatefulSet`] now. It provides persistence for volumes and network identity for the pod.
 
 In difference from the handling in 3.x the scale down recovery processing is done on the living application pod. The application pod is not permitted to be removed from the Kubernetes/OpenShift cluster until all transactions are cleared.
 
