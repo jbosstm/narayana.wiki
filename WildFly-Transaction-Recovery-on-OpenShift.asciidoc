@@ -59,7 +59,7 @@ We have two different implementations of the process above.
 
 The solution for OpenShift 3.x is based on a template (https://github.com/jboss-container-images/jboss-eap-7-openshift-image/blob/7.2.x/templates/eap72-tx-recovery-s2i.json) which configures two `DeploymentConfig`s. First `DeploymentConfig` configures the application and the second `DeploymentConfig` configures a recovery pod (a migration pod) which runs alongside of the application.
 
-Important prerequisite is that both `DeploymentConfig` s (all started pods) have access to the shared Narayana object store. That could be a database or a shared `PersistentVolume` (the volume can be read and written by any pod).
+Important prerequisite is that both `DeploymentConfigs` (all started pods) have access to the shared Narayana object store. That could be a database or a shared `PersistentVolume` (the volume can be read and written by any pod).
 
 The high level process is that when the `DeploymentConfig` starts a pod the pod saves a descriptor with it's `node identifier` at shared volume. When it is scaled-down then the application pod is removed. The alongside running recovery pod detects orphaned store. Detection works on contacting Kubernetes/OpenShift API, listing all running pods. The recovery pod finds the `node identifer` from the orphaned descriptor. The recovery pod starts the application server capable to contact the remote resources (prerequisite: the second `DeploymentConfig` has the same configuration as the first `DeploymentConfig`). The app server will be started and recovery will be forced to finish in-doubt transactions.
 
@@ -69,7 +69,7 @@ WARN: the limitation is that transactions which run the remote transaction conte
 
 * Design document: https://docs.google.com/document/d/1p6IAt0ocaEaepsXtNXpbAmiMMioQgoZr65thYrlkZ2I/edit?ts=5f5a9a38#*
 * EAP documentation: https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.3/html-single/getting_started_with_jboss_eap_for_openshift_container_platform/index#deployment_considerations_eap_for_openshift_image_scaling_down
-* Example template with two `DeploymentConfig` s: https://github.com/jboss-container-images/jboss-eap-7-openshift-image/blob/7.3.x/templates/eap73-openjdk11-tx-recovery-s2i.json
+* Example template with two `DeploymentConfigs`: https://github.com/jboss-container-images/jboss-eap-7-openshift-image/blob/7.3.x/templates/eap73-openjdk11-tx-recovery-s2i.json
 * s2i script which launch the app server: https://github.com/jboss-container-images/jboss-eap-modules/blob/7.3.x/jboss/container/eap/launch/added/openshift-launch.sh#L56
 * s2i recovery script: https://github.com/jboss-container-images/jboss-eap-modules/blob/7.3.x/os-eap-txnrecovery/bash/added/partitionPV.sh
 * to build the EAP image: https://docs.google.com/document/d/123lvasGDg65KBfRW1G_HC261uQ6QVjIWZ_R1V0iDrKw/edit#heading=h.4b26xmtt6uhd
