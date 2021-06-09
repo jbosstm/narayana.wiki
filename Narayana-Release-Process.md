@@ -15,7 +15,7 @@ For the release would be successful your environment has to satisfy several prec
 ### Prerequisite before launching the release
 
 * ensure the [Narayana CI job](http://narayanaci1.eng.hst.ams2.redhat.com/job/narayana/) runs without any issue 
-* create a new [WildFly issue](https://issues.redhat.com) which contains Narayana component upgrade (example [WFLY-13896](https://issues.redhat.com/browse/WFLY-13896)). Remember the number of the created issue.
+* create a new [WildFly issue](https://issues.redhat.com) which contains Narayana component upgrade (example [WFLY-13896](https://issues.redhat.com/browse/WFLY-13896), [WFLY-14872](https://issues.redhat.com/browse/WFLY-14872)). Remember the number of the created issue.
   - Select a 'Fix Version/s' and Priority (if appropriate).
   - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
 * inform the team at the mailing list `jbossts@jboss.org` in advance that you are going to create a new release
