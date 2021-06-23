@@ -1,8 +1,8 @@
 **[HOME](../wiki)**
 
 * [Narayana release](../wiki/Narayana-Release-Process)
+** [Maintenance branches](../wiki/Creating-a-maintenance-branch)
 * [Jenkins CI and GitHub](../wiki/Jenkins-CI-and-PR-comments-setup)
-* [Maintenance branch](../wiki/Creating-a-maintenance-branch)
 
 Installation guides
 
