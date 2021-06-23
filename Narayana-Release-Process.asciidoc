@@ -18,7 +18,7 @@ The local build environment has to satisfy several preconditions. Every Narayana
 
 Narayana upstream is released from <<branch-release-master,master branch>> and from https://github.com/jbosstm/narayana/wiki/Creating-a-maintenance-branch[maintenance branches] (e.g. https://github.com/jbosstm/narayana/tree/4.17[4.17], https://github.com/jbosstm/narayana/tree/5.2[5.2], https://github.com/jbosstm/narayana/tree/5.5[5.5], https://github.com/jbosstm/narayana/tree/5.11[5.11]).
 
-* Releasing from the <<branch-release-master,master>> consists all parts like publishing docker images, uploading documentation etc.
+* Releasing from the <<branch-release-master,master>> consists all parts like publishing docker images, updating website etc.
 * Releasing from a https://github.com/jbosstm/narayana/wiki/Creating-a-maintenance-branch[maintenance branch] consists often a smaller scope, see notes on <<branch-release-417, 4.17 release>> or <<branch-release-511,5.11 release>>.
 
 WARNING: For the success of the process the access to Red Hat's internal systems is needed (VPN connected, permissions for https://repository.jboss.org/nexus[jboss nexus], ...).
@@ -122,6 +122,8 @@ This does not apply for ../wiki/Creating-a-maintenance-branch[maintenance branch
 == Release Narayana *4.17* branch
 
 There is only a small addition to what is said above regarding `4.17`. The non-`upstream` branches could not be released to maven central and they are tagged just on github. This is the process for `4.17`.
+
+The tag itself is https://github.com/jbosstm/narayana/blob/4.17/narayana-release-process.sh#L42[created by `pre-release.sh` script] `(cd ./scripts/ ; ./pre-release.sh $CURRENT $NEXT)`
 
 [[branch-release-511]]
 == Release Narayana *5.11* branch
