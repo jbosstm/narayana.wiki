@@ -19,7 +19,7 @@ The Narayana release process is semi-automated. It's expected to be run "manuall
 
 The local build environment has to satisfy several preconditions. Every Narayana branch has got a slightly different content and the preconditions may vary based on releasing version.
 
-WARN: For the success of the process the access to Red Hat's internal systems is needed (VPN connected, permissions for https://repository.jboss.org/nexus[jboss nexus], ...).
+WARNING: For the success of the process the access to Red Hat's internal systems is needed (VPN connected, permissions for https://repository.jboss.org/nexus[jboss nexus], ...).
 
 == Release Narayana *master* branch
 
@@ -54,7 +54,7 @@ WARN: For the success of the process the access to Red Hat's internal systems is
   - when you use existing repository folder you can do with `git remote add upstream https://github.com/jbosstm/narayana.git; git fetch upstream; git reset --hard upstream/master`
 * the script `narayana-release-process.sh` requires there is an existing directory `~/tmp` (use `mkdir -p $HOME/tmp` before running the script)
 +
-WARN: do not use directory `~/tmp/narayana` as the release process uses that directory for own purposes (use `rm -rf ~/tmp/narayana` before running the script)
+WARNING: do not use directory `~/tmp/narayana` as the release process uses that directory for own purposes (use `rm -rf ~/tmp/narayana` before running the script)
 +
 * as part of the release process there is publishing a new version of https://narayana.io[https://narayana.io] web page. The page is built on the local machine. For this you have to get installed `awestruct` (see http://awestruct.org/getting_started/)
 +
