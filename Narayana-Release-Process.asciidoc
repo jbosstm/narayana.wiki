@@ -1,8 +1,17 @@
+:library: Asciidoctor
+:experimental:
+:toc: preamble
+:toc-title: pass:[<h3>Contents</h3>]
+:css-signature: demo
+ifdef::env-github[]
+:note-caption: :information_source:
+:tip-caption: :bulb:
+endif::[]
+
+
 This page provides instruction that must be done in order when doing a release of Narayana.
 
 > **_NOTE:_** Older version of instructions for releasing Narayana can be found at https://developer.jboss.org/docs/DOC-17433[developer.jboss.org].
-
-:toc:
 
 == About release process
 
