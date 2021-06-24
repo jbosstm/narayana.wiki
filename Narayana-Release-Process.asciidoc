@@ -52,7 +52,7 @@ WARNING: For the success of the process the access to Red Hat's internal systems
 +
 * find out your `username` and `password` to login to https://issues.redhat.com[Red Hat JBoss jira at issues.redhat.com],
   you will logged in http://sso.redhat.com
-* the repository that you process with the release has to define `upstream` remote
+* the directory you run the release at has to be the git repository which defines `remote` with name `upstream`
   - when you doing brand new clone of the repository you can do with `git clone https://github.com/jbosstm/narayana.git -o upstream narayana-release`
   - when you use existing repository folder you can do with `git remote add upstream https://github.com/jbosstm/narayana.git; git fetch upstream; git reset --hard upstream/master`
 * the script `narayana-release-process.sh` requires there is an existing directory `~/tmp` (use `mkdir -p $HOME/tmp` before running the script)
