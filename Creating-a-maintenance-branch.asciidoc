@@ -2,7 +2,7 @@ The most up-to-date Narayana upstream link:../wiki/Narayana-Release-Process[rele
 
 But Narayana provides some maintenance branches as well (https://github.com/jbosstm/narayana/tree/4.17[`4.17`], https://github.com/jbosstm/narayana/tree/5.9[`5.9`], https://github.com/jbosstm/narayana/tree/5.11[`5.11`], ...). This wiki documents steps which are needed when a new maintenance branch is created.
 
-## Changes in release scripts
+== Changes when a maintanance branch is created
 
 * only `narayana` repository should be released. Remove all other repositories from the release plan (e.g. `quickstart`, `performance`, ...). See the PR at https://github.com/jbosstm/narayana/commit/bac79b25ec013f6d19e476323bdbe3ccf0ca5418
 * change the `pre-release-vars.sh` script (https://github.com/jbosstm/narayana/blob/5.10.5.Final/scripts/pre-release-vars.sh#L1) for the `BRANCH` contains the name of the maintenance branch which is created
