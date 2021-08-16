@@ -9,7 +9,7 @@ docker run -d -p 5432:5432 --name pgdemodb --rm -v $(pwd)/init.sql:/docker-entry
     -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=test postgres:11
 ----
 
-For creationg a new database and user following set of commands could be used
+On after startup of the DB a new database and user following set of commands could be used
 
 [source,sh]
 ----
