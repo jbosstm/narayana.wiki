@@ -1,4 +1,4 @@
-How to run XTS tests on https://github.com/jbosstm/narayana/tree/4.17[4.17 branch]
+== How to run XTS tests on https://github.com/jbosstm/narayana/tree/4.17[4.17 branch]
 
 [source,sh]
 ----
@@ -40,3 +40,27 @@ sed -i 's/\(<recovery-environment \)/\1 recovery-listener="true" /'\
 cd txbridge/
 mvn clean verify -Parq -Dtest=InboundBasicTests#testCommit
 ----
+
+== Running the XTS tests on `master` branch
+
+[source,sh]
+----
+### XTS + TXBridge arquillian test ---
+export JBOSS_HOME=~/jboss/jboss-eap-last
+(win pomv:JBOSS_HOME=~/jboss/jboss-eap-last)
+cp $JBOSS_HOME/docs/examples/configs/standalone-xts.xml $JBOSS_HOME/standalone/configuration/ &&\
+sed -i 's/\(<recovery-environment \)/\1 recovery-listener="true" /' $JBOSS_HOME/standalone/configuration/standalone-xts.xml
+sed -e 's#\(<subsystem.*xts.*\)#\1\n            <async-registration enabled="true"/>#' -i $JBOSS_HOME/standalone/configuration/standalone-xts.xml
+
+### TxBridge
+cd txbridge
+mvn clean install -Parq -Dtest=InboundBasicTests
+
+### XTS
+cd XTS/localjunit/crash-recovery-tests
+mvn clean install -Parq -Dtest=TestBACrashDuringOnePhaseCommit
+cd XTS/localjunit/unit
+mvn clean install -Parq -Dtest=RegistrationServiceExceptionTest#testInvalidStateProtocolIdentifierExceptionSync
+mvn clean install -Parq -Dtest=RegistrationServiceExceptionTest#testInvalidProtocolProtocolIdentifierExceptionSync (WS-AT/XTS .NET)
+----
+
