@@ -83,7 +83,6 @@ gem install haml mime-types rest-client rack git guard guard-livereload logging 
 * be sure to know the password and username for `id.docker.com` as the release process will push the LRA docker images to https://hub.docker.com/u/jbosstm, ie. for https://id.docker.com
   - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm (`docker login docker.io` is executed)
   - be sure to have a running docker daemon (you may use `systemctl start docker`) or have `docker` command being aliased from `podman`
-* use Python 2 (https://issues.redhat.com/browse/JBTM-3505) as the release scripts are written for version `2`. It's possible to https://stackoverflow.com/questions/7237415/python-2-instead-of-python-3-as-the-temporary-default-python[temporarily switch] to version 2 with `virtualenv -p /usr/bin/python2.7 --distribute /tmp/temp-python; source /tmp/temp-python/bin/activate`
 
 === Launch the release script
 
@@ -94,6 +93,8 @@ Go to the place where Narayana repository resides and run the script
 # cd $PWD/narayana-release
 ./narayana-release-process.sh 5.10.6.Final 5.10.7.Final WFLY-XXXX
 ----
+
+> :warning: **If you are using mobile browser**: if any of the python scripts fail then you will need to study the script to figure out why it failed. The python scripts also ask whether to abort the release if there are local commits: I generally say no to this question and then commit the changes separately since I generally find that I need to tweak the script during the release.
 
 * `5.10.6.Final` is the release to be done (aka. the most probably the `pom.xml` is currently at version `5.10.6.Final-SNAPSHOT`)
 * there will be injected version `5.10.7.Final-SNAPSHOT` as a new version to all `pom.xml` files (as the version which will be used for the local builds from the `master` branch)
