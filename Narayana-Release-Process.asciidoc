@@ -112,7 +112,8 @@ Go to the place where Narayana repository resides and run the script
 
 This does not apply for ../wiki/Creating-a-maintenance-branch[maintenance branches].
 
-* Verify that all jobs in the view http://narayanaci1.eng.hst.ams2.redhat.com/view/Release/ passed (if they fail the release can be considered as finished just wisely decide)
+* Check that the quickstarts work with the artifacts that have been deployed to Maven central and also obtain the performance numbers for the release for publishing
+* Verify that all jobs in the CI view passed (if they fail the release can be considered as finished just wisely decide)
 * Email jbossts-announce@lists.jboss.org with the text from [https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing](https://docs.google.com/a/redhat.com/document/d/1ZdZcj7_o5Sz-UWEYCzhWCBNq7gAFvfOEnfzo0lkjBeQ/edit?usp=sharing)
 * Write a new message to Narayana google groups that Narayana was released. An example is at https://groups.google.com/g/narayana-users/c/3SMA1J-wsNo/m/CljPQW3hAAAJ
 * Consider publishing a tweet at https://twitter.com/narayana_io/[narayana_io] like: _"Narayana https://t.co/Bhl82qsE3g released - find out more at https://t.co/BTTOC7lrCR #narayanaio"_
