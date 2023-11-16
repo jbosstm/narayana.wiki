@@ -57,13 +57,13 @@ oc delete deploy --all
 The WildFly S2I Operator image is at `quay.io/wildfly/wildfly-operator`
 The setup for running WildFly Operator can be found at https://github.com/wildfly/wildfly-operator/
 
-First setup the operator by https://github.com/wildfly/wildfly-operator/blob/master/build/run-openshift.sh
+First setup the operator by https://github.com/wildfly/wildfly-operator/blob/main/build/run-openshift.sh
 
 [source,bash]
 ----
 git clone https://github.com/wildfly/wildfly-operator/; cd wildfly-operator
 # kubeadmin password is at ${HOME}/.crc/cache/crc_libvirt_${CRC_VERSION}/kubeadmin-password
-build (master)]$ oc login -u kubeadmin -p ${KUBEADMIN_PASSWORD} https://api.crc.testing:6443
+build (main)]$ oc login -u kubeadmin -p ${KUBEADMIN_PASSWORD} https://api.crc.testing:6443
 ./build/run-openshift.sh
 # the WildFly operator should be started now
 ----
@@ -122,7 +122,7 @@ Released EAP containers can be found at Red Hat catalog at https://catalog.redha
 
 OpenShift  EAP QE testsuite is at: https://gitlab.mw.lab.eng.bos.redhat.com/jbossqe-eap/openshift-eap-tests
 To find the latest image it's good idea to check what the EAP QE tests with
-- ie. testuite configuration properties are at https://gitlab.mw.lab.eng.bos.redhat.com/jbossqe-eap/openshift-eap-tests/blob/master/global-test.properties#L92
+- ie. testuite configuration properties are at https://gitlab.mw.lab.eng.bos.redhat.com/jbossqe-eap/openshift-eap-tests/blob/main/global-test.properties#L92
 
 === Build own s2i image
 
@@ -142,7 +142,7 @@ When using 'dev-overrides.yaml' it thows error that there is no 'maven-repo.zip'
 It will be probably needed to build the WildFly from sources and use `cekit-cache` to add the zip
 of the maven repository to the process.
 The recommendation from Jean-Francois is to just change the `image.yaml` directly.
-Or you can use the script link:https://github.com/wildfly/wildfly-s2i/blob/master/tools/build-s2i-image.sh[tools/build-s2i-image.sh]
+Or you can use the script link:https://github.com/wildfly/wildfly-s2i/blob/main/tools/build-s2i-image.sh[tools/build-s2i-image.sh]
 which use the `dev-overrides.yaml` and you can use it to build your WFLY distribution to the s2i image.
 
 

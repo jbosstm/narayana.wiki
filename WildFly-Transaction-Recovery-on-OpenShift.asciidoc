@@ -87,7 +87,7 @@ The process works in the similar fashion though. All the handling is controlled 
 
 ==== Resources
 
-* Analysis of the approach: https://github.com/wildfly/wildfly-proposals/blob/master/cloud/CLOUD-2262.adoc
+* Analysis of the approach: https://github.com/wildfly/wildfly-proposals/blob/main/cloud/CLOUD-2262.adoc
 * WildFly Operator recovery code: https://github.com/wildfly/wildfly-operator/blob/0.5.1/pkg/controller/wildflyserver/transaction_recovery.go
 * EAP QE testing: https://gitlab.mw.lab.eng.bos.redhat.com/jbossqe-eap/openshift-eap-tests/-/tree/master/test-eap/src/test/java/com/redhat/xpaas/eap/xa
 * Quickstart on this topic: https://github.com/wildfly/quickstart/tree/23.0.0.Final/ejb-txn-remote-call

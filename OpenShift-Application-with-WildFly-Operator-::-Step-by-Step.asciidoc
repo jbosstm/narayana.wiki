@@ -45,7 +45,7 @@ oc create -f https://raw.githubusercontent.com/wildfly/wildfly-s2i/v21.0/templat
 oc new-app --template wildfly-s2i-chained-build-template -p IMAGE_STREAM_NAMESPACE=$(oc project -q) \
   -p APPLICATION_NAME="transactions-xa" \
   -p SOURCE_REPOSITORY_URL=https://github.com/wildfly-extras/wildfly-jar-maven-plugin/.git \
-  -p SOURCE_REPOSITORY_REF=master -p CONTEXT_DIR=examples/transactions-xa
+  -p SOURCE_REPOSITORY_REF=main -p CONTEXT_DIR=examples/transactions-xa
 ----
 ====
 +

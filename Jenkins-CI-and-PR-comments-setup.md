@@ -7,7 +7,7 @@ Our Jenkins CI uses the the `curl` program to query and comment the PRs on githu
 The token for the usage in `curl` commands is generated in the user's settings page at https://github.com/settings/profile -> _Developer Settings_ -> _Personal access tokens_ (ie. for the `jbosstm-bot` user).
 
 The permission settings that worked for me (_ochaloup_) is depicted on the following image
-![Permission settings for the token to get comments, add comments and push to repository](https://github.com/jbosstm/artifacts/raw/master/github_wiki/github-developer-settings-personal-access-tokens.png)
+![Permission settings for the token to get comments, add comments and push to repository](https://github.com/jbosstm/artifacts/raw/main/github_wiki/github-developer-settings-personal-access-tokens.png)
 
 ## Jenkins setup
 
@@ -16,13 +16,13 @@ With token created it's necessary to save it in the Jenkins. It's possible to cr
 > **NOTE:** For this to work in jobs where the secret is withdrawn as a env property there is need a plugin _Credentials Binding Plugin_ which binds the secret to the job setup.
 
 Creation of the credentials is at credentials section _https://<jenkins_url/credentials/store/system/_. 
-![Credentials creation in Jenkins](https://github.com/jbosstm/artifacts/raw/master/github_wiki/credentials.png)
+![Credentials creation in Jenkins](https://github.com/jbosstm/artifacts/raw/main/github_wiki/credentials.png)
 
 > **NOTE:** The _Kind_ _Secret text_ was chosen here.
 
 Next every job(!) has to add binding which puts the secret text to the environment variable.
 
-![Binding of secret to Jenkins job](https://github.com/jbosstm/artifacts/raw/master/github_wiki/binding-in-jenkins.png)
+![Binding of secret to Jenkins job](https://github.com/jbosstm/artifacts/raw/main/github_wiki/binding-in-jenkins.png)
 
 Then the job may use the environmental variable (e.g. *BOT_TOKEN* or *GITHUB_TOKEN* as used in examples below) in the shell script.
 

@@ -9,7 +9,7 @@ How to get running WildFly Operator on OpenShift CRC on localhost and how to bui
 * `oc login -u developer -p developer https://api.crc.testing:6443`
 * `oc new-project mywfly`
 * `git clone https://github.com/wildfly/wildfly-operator/`
-** check https://github.com/wildfly/wildfly-operator/blob/master/build/run-openshift.sh
+** check https://github.com/wildfly/wildfly-operator/blob/main/build/run-openshift.sh
 * `oc login -u kubeadmin -p <password-can-be-seen-after-start-of-OCR-printed> https://api.crc.testing:6443`
 +
 [source,sh]
@@ -48,7 +48,7 @@ wildfly-operator-6cb6b67b4f-jsd6n   1/1     Running   7          97m
 [NOTE]
 ====
 This section talks about specific branch which provides feature of WildFly bootable jar to Operator.
-The same is valid for any other branch or `master` branch of WildFly Operator.
+The same is valid for any other branch or `main` branch of WildFly Operator.
 ====
 
 * Install golang + setup env variables (probably needed, not fully sure what is changing in the space of golang)
@@ -63,7 +63,7 @@ export GOPATH="$HOME/go"
 export PATH="$PATH:$HOME/go/bin"
 git clone https://github.com/wildfly/wildfly-operator "$GOPATH/src/github.com/wildfly/wildfly-operator"
 cd "$GOPATH/src/github.com/wildfly/wildfly-operator"
-# expecting the bootable-jar functionality is still not merged to master
+# expecting the bootable-jar functionality is still not merged to main
 git remote add yersan https://github.com/yersan/wildfly-operator
 git fetch yersan bootable-jar
 # start building the operator go code

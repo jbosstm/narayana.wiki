@@ -65,6 +65,6 @@ docker run -t --rm --name maria -p 3306:3306 -v /tmp/mariadb.sql:/docker-entrypo
 
 == Oracle DB
 
-* original Oracle DB: https://github.com/oracle/docker-images/blob/master/OracleDatabase/SingleInstance/README.md,
+* original Oracle DB: https://github.com/oracle/docker-images/blob/main/OracleDatabase/SingleInstance/README.md,
   you need docker in version 17.09+
 * user driven repository for Oracle 18c XE: https://github.com/fuzziebrain/docker-oracle-xe

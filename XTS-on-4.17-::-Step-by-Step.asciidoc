@@ -41,7 +41,7 @@ cd txbridge/
 mvn clean verify -Parq -Dtest=InboundBasicTests#testCommit
 ----
 
-== Running the XTS tests on `master` branch
+== Running the XTS tests on `main` branch
 
 [source,sh]
 ----

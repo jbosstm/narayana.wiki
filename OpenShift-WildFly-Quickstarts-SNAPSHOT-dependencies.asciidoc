@@ -48,7 +48,7 @@ Creating a new *helloword* application would be like
 oc new-app --template=wildfly-s2i-chained-build-template \
   -p IMAGE_STREAM_NAMESPACE=$(oc project -q) \
   -p APPLICATION_NAME=helloworld -p GIT_REPO=https://github.com/wildfly/quickstart.git \
-  -p GIT_BRANCH=master -p GIT_CONTEXT_DIR=helloworld
+  -p GIT_BRANCH=main -p GIT_CONTEXT_DIR=helloworld
 ----
 
 The template `wildfly-s2i-chained-build-template` will use the image from the _ImageStream_ `wildfly`,
@@ -69,7 +69,7 @@ third pushing the created image as a new image to _wildfly_ _ImageStream_.
 [source,sh]
 ----
 ## Building projects
-# expecting the master branch is in version 23.0.0.Final-SNAPSHOT currently
+# expecting the main branch is in version 23.0.0.Final-SNAPSHOT currently
 git clone https://github.com/wildfly/wildfly
 cd wildfly
 mvn clean install -DskipTests
