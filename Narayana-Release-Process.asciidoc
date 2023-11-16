@@ -36,7 +36,7 @@ WARNING: For the success of the process the access to Red Hat's internal systems
 
 === Prerequisite before starting the shell script
 
-* ensure you are using JDK8 (`java -version`)
+* ensure you are using JDK11 or higher (`java -version`)
 * ensure you've set up the `$JAVA_HOME` (needed by idlj generation)
 * ensure having permissions to push to Narayana artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
 * the maven setup has to have defined credentials to https://repository.jboss.org/nexus[jboss nexus] access which are bound to server with id `jboss-releases-repository`. This can be setup in the `~/.m2/settings.xml` containing definition
