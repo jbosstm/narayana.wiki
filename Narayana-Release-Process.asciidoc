@@ -147,16 +147,16 @@ The 5.11 release omits
 * building and changing the content of the http://narayana.io website
 
 [[branch-release-60]]
-== Release Narayana *60* branch
+== Release Narayana *6.0* branch
 
 The prerequisites are the same as for <<branch-release-main, main branch>>. The post action consists only releasing the version in https://issues.redhat.com[jira] while placing the correct issues to the release.
 
-The 60 release contains
+The 6.0 release contains
 
 * release tag
 * release to nexus
 
-The 60 release omits
+The 6.0 release omits
 
 * creating a PR with component upgrade to WildFly linking the WFLY issue
 * releasing blacktie
