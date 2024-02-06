@@ -29,7 +29,7 @@ WARNING: For the success of the process the access to Red Hat's internal systems
 
 === Prerequisite before launching the *main* branch release
 
-* ensure the http://narayanaci1.eng.hst.ams2.redhat.com/job/narayana/[Narayana CI job] runs without any issue 
+* ensure the Narayana CI job runs without any issue 
 * create a new https://issues.redhat.com[WildFly issue] which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-14701[WFLY-14701], https://issues.redhat.com/browse/WFLY-14872[WFLY-14872]).
   - Select the 'Fix Version/s' and Priority (if appropriate).
   - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
