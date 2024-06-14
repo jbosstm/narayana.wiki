@@ -85,6 +85,8 @@ gem install haml mime-types rest-client rack git guard guard-livereload logging 
   - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm (`docker login docker.io` is executed)
   - be sure to have a running docker daemon (you may use `systemctl start docker`) or have `docker` command being aliased from `podman`
 
+* although we do not release the quickstarts there is a requirement to tag the repo (with the same tag name used for the main repository)
+
 === Launch the release script
 
 Go to the place where Narayana repository resides and run the script 
