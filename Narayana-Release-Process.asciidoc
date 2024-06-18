@@ -85,8 +85,6 @@ gem install haml mime-types rest-client rack git guard guard-livereload logging 
   - plus you need a permission to do the push to https://hub.docker.com/u/jbosstm (`docker login docker.io` is executed)
   - be sure to have a running docker daemon (you may use `systemctl start docker`) or have `docker` command being aliased from `podman`
 
-* although we do not release the quickstarts there is a requirement to tag the repo (with the same tag name used for the main repository)
-
 === Launch the release script
 
 Go to the place where Narayana repository resides and run the script 
@@ -153,14 +151,16 @@ The 5.11 release omits
 
 The prerequisites are the same as for <<branch-release-main, main branch>>. The post action consists only releasing the version in https://issues.redhat.com[jira] while placing the correct issues to the release.
 
-The 6.0 release contains
+The 6.0 maintenance branch releases contain
 
 * release tag
 * release to nexus
+* although we do not release the quickstarts there is a requirement to tag the repo (with the same release tag used for the main repo maintenance branch)
+
 
 The 6.0 release omits
 
 * creating a PR with component upgrade to WildFly linking the WFLY issue
-* releasing blacktie
+* releasing the quickstarts (although a tag is required)
 * creating and uploading the LRA coordinator docker image
 * building and changing the content of the http://narayana.io website
