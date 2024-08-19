@@ -136,7 +136,6 @@ The prerequisites are the same as for <<branch-release-main, main branch>>. The 
 The  5.11 release contains
 
 * release tag
-* release to nexus
 * uploads artifacts to downloads (http://www.jboss.org/jbosstm/downloads/)
 
 The 5.11 release omits
@@ -153,7 +152,6 @@ The prerequisites are the same as for <<branch-release-main, main branch>>. The 
 The 6.0 maintenance branch releases contain
 
 * release tag
-* release to nexus
 * although we do not release the quickstarts there is a requirement to tag the repo (with the same release tag used for the main repo maintenance branch)
 
 
