@@ -99,13 +99,7 @@ This does not apply for ../wiki/Creating-a-maintenance-branch[maintenance branch
 2. Build documentation and upload 'project' and 'product' folders in narayana.io.
 3. Update latest release version on the downloads page of the website : https://github.com/jbosstm/narayana.io/blob/develop/content/en/downloads/_index.md 
 4. Commit and push the updated website.io github project and then open a PR (e.g. https://github.com/jbosstm/narayana.io/pull/147 )
-
 * Upload artifacts from CI: e.g https://github.com/jbosstm/artifacts/pull/28
-* bulk operation to 
-1. https://issues.redhat.com/secure/views/bulkedit/BulkEdit1!default.jspa?reset=true&tempMax=31 to transition from X.next to X.X.X.Final fix version
-
-2. https://issues.redhat.com/secure/views/bulkedit/BulkEdit1!default.jspa?reset=true&tempMax=31 from resolved to closed
-* PR for lra-coordinator-quarkus should be created automatically (by github action): https://github.com/jbosstm/lra-coordinator-quarkus/pull/128 
 * Open PR for Wildfly: e.g. https://github.com/wildfly/wildfly/pull/18019 
 * Add description to Wildfly issue (e.g. https://issues.redhat.com/browse/WFLY-19470) : tag link, diff link (github) and release notes link
 * PR for Quarkus is usually opened by the dependabot (check the PR is good): e.g. https://github.com/quarkusio/quarkus/pull/41597 
