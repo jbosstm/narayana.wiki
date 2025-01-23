@@ -38,7 +38,6 @@ project = JBTM AND priority = Blocker AND resolution = Unresolved
 ----
 ** In case there are blockers, discuss them with the team
 * Ensure the Narayana CI job runs successfully without any issue (the job includes a full run of the test suite, which also covers regression testing) 
-* Using the mailing list `jbossts@jboss.org`, inform the community that a new release of Narayana is happening
 * Ensure that JDK17 or higher (`java -version`) is used
 * Ensure `$JAVA_HOME` is set up (it is needed for the idlj generation)
 * Ensure that the user running the release script has permissions to push Narayana's artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
@@ -86,6 +85,7 @@ Go to the directory where the Narayana repository is and run the script:
 
 === Post release actions
 
+* Using the mailing list `jbossts@jboss.org`, inform the community that a new release of Narayana is available
 * Manage versions of the issues at https://issues.redhat.com
   - change the fixed version `5.next` to the released version. Then create a new version named `5.next` again. All can be managed at https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions
   - change `Resolved` issues which were part of the release to `Closed` (check the `Fixed Version` is one that you've just released)
