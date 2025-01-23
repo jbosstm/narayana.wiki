@@ -46,11 +46,15 @@ project = JBTM AND priority = Blocker AND resolution = Unresolved
 +
 [source,xml]
 ----
-<server>
-  <id>jboss-releases-repository</id>
-  <username>[username for jboss nexus connection]</username> <! e.g. ochaloup@redhat.com -->
-  <password>[token for jboss nexus connection]</password>
-</server>
+<settings>
+  <servers>
+    <server>
+      <id>jboss-releases-repository</id>
+      <username>[username for jboss nexus connection]</username> <! e.g. ochaloup@redhat.com -->
+      <password>[token for jboss nexus connection]</password>
+    </server>
+  </servers>
+</settings>
 ----
 ** `username` and `token` can be obtained through the https://developers.redhat.com/content-gateway/ui/administration/userToken.jsf[Red Hat's Token Generator] (the user should log in)
 * The Narayana's code base directory where the release will take place should present a git repository with a `remote` named `upstream`
