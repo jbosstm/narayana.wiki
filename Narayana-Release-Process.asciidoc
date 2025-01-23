@@ -25,47 +25,55 @@ Narayana upstream is released from <<branch-release-main,main branch>> and from 
 WARNING: For the success of the process the access to Red Hat's internal systems is needed (VPN connected, permissions for https://repository.jboss.org/nexus[jboss nexus], ...).
 
 [[branch-release-main]]
-== Release Narayana *main* branch
+== Release of Narayana *main* branch
 
-=== Prerequisite before launching the *main* branch release
+=== Prerequisites
 
-* ensure the Narayana CI job runs without any issue (the job includes a full run of the test suite which also covers regression testing) 
-* create a new https://issues.redhat.com[WildFly issue] which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-14701[WFLY-14701], https://issues.redhat.com/browse/WFLY-14872[WFLY-14872]).
-  - Select the 'Fix Version/s' and Priority (if appropriate).
-  - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
-* inform the team at the mailing list `jbossts@jboss.org` in advance that you are going to create a new release
-
-=== Prerequisite before starting the shell script
-
-* ensure you are using JDK17 or higher (`java -version`)
-* ensure you've set up the `$JAVA_HOME` (needed by idlj generation)
-* ensure having permissions to push to Narayana artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
-* the maven setup has to have defined credentials to https://repository.jboss.org/nexus[jboss nexus] access which are bound to server with id `jboss-releases-repository`. This can be setup in the `~/.m2/settings.xml` containing definition
+* There should not be any issue tracker in the JBTM project with priority `blocker`
+** Use the following query to check this requisite
++
+[source,sh]
+----
+project = JBTM AND priority = Blocker AND resolution = Unresolved
+----
+** In case there are blockers, discuss them with the team
+* Ensure the Narayana CI job runs successfully without any issue (the job includes a full run of the test suite, which also covers regression testing) 
+* Using the mailing list `jbossts@jboss.org`, inform the community that a new release of Narayana is happening
+* Ensure that JDK17 or higher (`java -version`) is used
+* Ensure `$JAVA_HOME` is set up (it is needed for the idlj generation)
+* Ensure that the user running the release script has permissions to push Narayana's artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
+** Maven's `settings.xml` should have the credentials defined for https://repository.jboss.org/nexus[jboss nexus]
+** To do so, the server with id `jboss-releases-repository` should be defined in `~/.m2/settings.xml`
 +
 [source,xml]
 ----
 <server>
   <id>jboss-releases-repository</id>
   <username>[username for jboss nexus connection]</username> <! e.g. ochaloup@redhat.com -->
-  <password>[password for jboss nexus connection]</password> <!-- same to developers.redhat.com -->
+  <password>[token for jboss nexus connection]</password>
 </server>
 ----
+** `username` and `token` can be obtained through the https://developers.redhat.com/content-gateway/ui/administration/userToken.jsf[Red Hat's Token Generator] (the user should log in)
+* The Narayana's code base directory where the release will take place should present a git repository with a `remote` named `upstream`
+** When cloning the repository from scratch, run the following command
 +
-* find out your `username` and `password` to login to https://issues.redhat.com[Red Hat JBoss jira at issues.redhat.com],
-  you will logged in http://sso.redhat.com
-* the directory you run the release at has to be the git repository which defines `remote` with name `upstream`
-  - when you doing brand new clone of the repository you can do with `git clone https://github.com/jbosstm/narayana.git -o upstream narayana-release`
-  - when you use existing repository folder you can do with `git remote add upstream https://github.com/jbosstm/narayana.git; git fetch upstream; git reset --hard upstream/main`
-* the script `narayana-release-process.sh` requires there is an existing directory `~/tmp` (use `mkdir -p $HOME/tmp` before running the script)
+[source,sh]
+----
+git clone https://github.com/jbosstm/narayana.git -o upstream narayana-release
+----
+** When using an existing repository, run the following command:
 +
-WARNING: do not use directory `~/tmp/narayana` as the release process uses that directory for own purposes (use `rm -rf ~/tmp/narayana` before running the script)
+[source,sh]
+----
+git remote add upstream https://github.com/jbosstm/narayana.git; git fetch upstream; git reset --hard upstream/main
+----
+* The `narayana-release-process.sh` script requires the existence of the directory `~/tmp` (use `mkdir -p $HOME/tmp` before running the script)
 +
-* as part of the release process there is publishing a new version of https://narayana.io[https://narayana.io] web page. The page is built on the local machine.
-+
+WARNING: do not use the directory `~/tmp/narayana` as the release process uses that directory for its own purpose (use `rm -rf ~/tmp/narayana` before running the script)
 
-=== Launch the release script
+=== Execute the release script
 
-Go to the place where Narayana repository resides and run the script 
+Go to the directory where the Narayana repository is and run the script:
 
 [source,sh]
 ----
@@ -73,8 +81,8 @@ Go to the place where Narayana repository resides and run the script
 ./narayana-release-process.sh 5.10.6.Final 5.10.7.Final
 ----
 
-* `5.10.6.Final` is the release to be done (aka. the most probably the `pom.xml` is currently at version `5.10.6.Final-SNAPSHOT`)
-* there will be injected version `5.10.7.Final-SNAPSHOT` as a new version to all `pom.xml` files (as the version which will be used for the local builds from the `main` branch)
+* `5.10.6.Final` is the release to be done (most likely the version declared in the `pom.xml` file without `SNAPSHOT`, e.g. `5.10.6.Final-SNAPSHOT`)
+* The new version will be used to update all `pom.xml` files in the code base, e.g. `5.10.7.Final-SNAPSHOT`
 
 === Post release actions
 
@@ -83,6 +91,10 @@ Go to the place where Narayana repository resides and run the script
   - change `Resolved` issues which were part of the release to `Closed` (check the `Fixed Version` is one that you've just released)
   - this can be done by Jira bulk operation over some search (e.g. over filter _https://issues.redhat.com/issues/?filter=12347882[JBTM 5.next Resolved]_ (go to top right corner to `Tools` and select `Bulk Change`). Mind that all existing fixed versions will be removed and only the new one will be set. 
   - check for jiras which could be in `5.next` and marked as `Duplicate` or `Won't Fix` or similar _strange_ resolutions. Fix state of such jiras appropriately.
+* create a new https://issues.redhat.com[WildFly issue] which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-14701[WFLY-14701], https://issues.redhat.com/browse/WFLY-14872[WFLY-14872]).
+  - Select the 'Fix Version/s' and Priority (if appropriate).
+  - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
+* As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deplyed to the server.
 
 === Post release actions for `main` branch
 
