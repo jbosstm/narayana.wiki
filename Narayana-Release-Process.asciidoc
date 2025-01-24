@@ -1,33 +1,30 @@
 :note-caption: :information_source:
 :tip-caption: :bulb:
-:warning-caption: :warning: 
+:warning-caption: :warning:
 
-This page provides instruction that must be done in order when doing a release of Narayana.
+= Narayana release procedure
 
-NOTE: Older version of instructions for releasing Narayana can be found at https://developer.jboss.org/docs/DOC-17433[developer.jboss.org].
+This page provides all instructions to release Narayana from its `main` branch.
 
-- <<branch-release-main,Release from main>>
-- <<branch-release-417,Release from 4.17>>
-- <<branch-release-511,Release from 5.11>>
-- <<branch-release-60,Release from 6.0>>
+NOTE: Older versions of Narayana have a slightly different release procedure; further info can be found at https://developer.jboss.org/docs/DOC-17433[developer.jboss.org]. Moreover, some info are reported here as well:
 
-== About release process
+* <<branch-release-main,Release main>>
+* <<branch-release-417,Release 4.17>>, branch https://github.com/jbosstm/narayana/tree/4.17[4.17]
+* <<branch-release-511,Release 5.11>>, branch https://github.com/jbosstm/narayana/tree/5.11[5.11]
+* <<branch-release-60,Release 6.0>>, branch https://github.com/jbosstm/narayana/tree/6.0[6.0]
 
-The Narayana release process is semi-automated. It's expected to be run "manually" on the local machine. The particular steps are automatized by shell script https://github.com/jbosstm/narayana/blob/main/narayana-release-process.sh[narayana-release-process.sh].
+== Intro
 
-The local build environment has to satisfy several preconditions. Every Narayana branch has got a slightly different content and the preconditions may vary based on releasing version.
+The Narayana release procedure is semi-automated. It's expected to be run "manually" on a local machine. Most steps are automatised by the shell script https://github.com/jbosstm/narayana/blob/main/narayana-release-process.sh[narayana-release-process.sh]. Narayana is always released from the <<branch-release-main,main branch>>.
 
-Narayana upstream is released from <<branch-release-main,main branch>> and from https://github.com/jbosstm/narayana/wiki/Creating-a-maintenance-branch[maintenance branches] (e.g. https://github.com/jbosstm/narayana/tree/4.17[4.17], https://github.com/jbosstm/narayana/tree/5.2[5.2], https://github.com/jbosstm/narayana/tree/5.5[5.5], https://github.com/jbosstm/narayana/tree/5.11[5.11]).
-
-* Releasing from the <<branch-release-main,main>> consists all parts like publishing the artifacts, updating website etc.
-* Releasing from a https://github.com/jbosstm/narayana/wiki/Creating-a-maintenance-branch[maintenance branch] consists often a smaller scope, see notes on <<branch-release-417, 4.17 release>> or <<branch-release-511,5.11 release>>.
-
-WARNING: For the success of the process the access to Red Hat's internal systems is needed (VPN connected, permissions for https://repository.jboss.org/nexus[jboss nexus], ...).
+WARNING: To release Narayana, access to Red Hat's internal systems is needed (e.g. VPN connected, permissions for https://repository.jboss.org/nexus[jboss nexus], etc.).
 
 [[branch-release-main]]
 == Release of Narayana *main* branch
 
 === Prerequisites
+
+The local environment where the release will take place has to satisfy several prerequisites.
 
 * There should not be any issue tracker in the JBTM project with priority `blocker`
 ** Use the following query to check this requisite
@@ -89,9 +86,8 @@ Go to the directory where the Narayana repository is and run the script:
 
 === Post release actions
 
-* Using the mailing list `jbossts@jboss.org`, inform the community that a new release of Narayana is available
 * Manage versions of the issues at https://issues.redhat.com
-  - change the fixed version `5.next` to the released version. Then create a new version named `5.next` again. All can be managed at https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions
+** Change the fixed version (e.g. `5.next`) to the released version. Then create a new version named (e.g. `5.next`) again. All can be managed at https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions
   - change `Resolved` issues which were part of the release to `Closed` (check the `Fixed Version` is one that you've just released)
   - this can be done by Jira bulk operation over some search (e.g. over filter _https://issues.redhat.com/issues/?filter=12347882[JBTM 5.next Resolved]_ (go to top right corner to `Tools` and select `Bulk Change`). Mind that all existing fixed versions will be removed and only the new one will be set. 
   - check for jiras which could be in `5.next` and marked as `Duplicate` or `Won't Fix` or similar _strange_ resolutions. Fix state of such jiras appropriately.
@@ -99,6 +95,7 @@ Go to the directory where the Narayana repository is and run the script:
   - Select the 'Fix Version/s' and Priority (if appropriate).
   - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
 * As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deplyed to the server.
+* Using the mailing list `jbossts@jboss.org`, inform the community that a new release of Narayana is available
 
 === Post release actions for `main` branch
 
