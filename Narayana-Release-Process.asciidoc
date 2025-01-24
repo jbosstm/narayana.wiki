@@ -72,7 +72,7 @@ git remote add upstream https://github.com/jbosstm/narayana.git; git fetch upstr
 ----
 * The `narayana-release-process.sh` script requires the existence of the directory `~/tmp` (use `mkdir -p $HOME/tmp` before running the script)
 +
-WARNING: do not use the directory `~/tmp/narayana` as the release process uses that directory for its own purpose (use `rm -rf ~/tmp/narayana` before running the script)
+WARNING: Ensure you do not have or need a `~/tmp/narayana` before executing the release process as the release process uses that directory for its own purpose (remove `~/tmp/narayana` before running the script)
 
 === Execute the release script
 
