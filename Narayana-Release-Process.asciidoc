@@ -11,7 +11,6 @@ This page provides all instructions to release Narayana from its `main` branch.
 Older versions of Narayana have a slightly different release procedure; further info can be found at https://developer.jboss.org/docs/DOC-17433[developer.jboss.org]. Moreover, some info are reported here as well:
 
 * <<branch-release-main,Release main>>
-* <<branch-release-417,Release 4.17>>, branch https://github.com/jbosstm/narayana/tree/4.17[4.17]
 * <<branch-release-511,Release 5.11>>, branch https://github.com/jbosstm/narayana/tree/5.11[5.11]
 * <<branch-release-60,Release 6.0>>, branch https://github.com/jbosstm/narayana/tree/6.0[6.0]
 ====
@@ -188,13 +187,6 @@ The Narayana team
 * PR for Quarkus is usually opened by the dependabot (check the PR is good): e.g. https://github.com/quarkusio/quarkus/pull/41597 
 * announce ‘Narayana x.x.x.Final release is available’ on Zulip and announce mail list (with Release notes)
 
-
-[[branch-release-417]]
-== Release Narayana *4.17* branch
-
-There is only a small addition to what is said above regarding `4.17`. The non-`upstream` branches could not be released to maven central and they are tagged just on github. This is the process for `4.17`.
-
-The tag itself is https://github.com/jbosstm/narayana/blob/4.17/narayana-release-process.sh#L42[created by `pre-release.sh` script] `(cd ./scripts/ ; ./pre-release.sh $CURRENT $NEXT)`
 
 [[branch-release-511]]
 == Release Narayana *5.11* branch
