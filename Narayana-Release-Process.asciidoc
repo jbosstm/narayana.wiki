@@ -130,6 +130,7 @@ fetch all JBTMs that are part of the just-released Narayana's version
 * Once the new Narayana's version has been marked as released, copy the link of its `Release Notes` ()
 * Create a new https://issues.redhat.com[WildFly issue], which contains Narayana component upgrade
 ** Past examples can be query:
++
 [source,sh]
 ----
 project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
