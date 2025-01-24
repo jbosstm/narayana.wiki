@@ -146,28 +146,21 @@ WARNING: The following steps do not apply to ../wiki/Creating-a-maintenance-bran
 +
 [source,sh]
 ----
-subject:Narayana <VERSION>.Final released
+subject:Narayana <VERSION>.Final is released
 
 Hello,
- 
-The Narayana team are proud to announce the latest release of Narayana!
- 
+
+The Narayana team are proud to announce the release of version <VERSION>.Final of Narayana!
+
+The maven artifacts for the release are available at maven central.
+
+<< (Optional) Description of the main achievements of this release >>
+
+Tag: https://github.com/jbosstm/narayana/releases/tag/<VERSION>.Final
+Diff: https://github.com/jbosstm/narayana/compare/<PREVIOUS_VERSION>.Final...<VERSION>.Final
+
 The release notes for this version are available from:
-https://issues.jboss.org/browse/JBTM/fixforversion/<VERSION>/
- 
-Wildfly has had our upgrade merged in so you should see a nightly build of WildFly that includes the upgrade available soon over here:
-https://ci.wildfly.org/viewType.html?buildTypeId=WF_Nightly
-The commit is:
-https://github.com/wildfly/wildfly/commit/<COMMIT>
-
-As is now normal, in this release we compared ourselves against four other leading open source competitor products with a view to checking that the release remains competitive. Results are produced using JMH (a micro benchmark harness created by the OpenJDK project team available from http://openjdk.java.net/projects/code-tools/jmh/). We have attempted to configure each product on an equal footing by choosing sensible defaults for each tunable parameter and by ensuring that recovery is enabled, although we do configure narayana with the journal store, which is our best performing transaction log storage mechanism. If you have any recommendations for other transaction managers or how to tune the configuration then please let us know so that we can update our test job. The benchmark runs a transaction containing two dummy resources.
- 
-We will let the figures speak for themselves, suffice to say that when more and more threads are thrown at the workload we scale better showing that we have excellent control over parallelism.
-
-Threads           A           B           C           D    Narayana
-<DATA> // From benchmark-comparison-output.txt
-
-A bar chart representing this data is available at: https://github.com/jbosstm/artifacts/blob/<COMMIT>/jobs/tm-comparison/benchmark.png
+https:https://issues.redhat.com/secure/ReleaseNote.jspa?projectId=....
 
 Happy coding,
 The Narayana team
