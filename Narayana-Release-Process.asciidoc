@@ -128,7 +128,7 @@ fetch all JBTMs that are part of the just-released Narayana's version
 ** Transition all JBTMs to `Closed`
 * Eventually, release the new Narayana's version through the https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased[Releases] page
 * Once the new Narayana's version has been marked as released, copy the link of its `Release Notes` ()
-* Create a new https://issues.redhat.com[WildFly issue], which contains Narayana component upgrade
+* Create a new https://issues.redhat.com[WildFly issue] to update the version of Narayana in WildFly
 ** Past examples can be query:
 +
 [source,sh]
