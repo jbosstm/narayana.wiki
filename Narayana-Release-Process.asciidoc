@@ -89,14 +89,53 @@ Go to the directory where the Narayana repository is and run the script:
 
 === Post release actions
 
-* Manage versions of the issues at https://issues.redhat.com
-** Change the fixed version (e.g. `5.next`) to the released version. Then create a new version named (e.g. `5.next`) again. All can be managed at https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions
-  - change `Resolved` issues which were part of the release to `Closed` (check the `Fixed Version` is one that you've just released)
-  - this can be done by Jira bulk operation over some search (e.g. over filter _https://issues.redhat.com/issues/?filter=12347882[JBTM 5.next Resolved]_ (go to top right corner to `Tools` and select `Bulk Change`). Mind that all existing fixed versions will be removed and only the new one will be set. 
-  - check for jiras which could be in `5.next` and marked as `Duplicate` or `Won't Fix` or similar _strange_ resolutions. Fix state of such jiras appropriately.
-* create a new https://issues.redhat.com[WildFly issue] which contains Narayana component upgrade (example https://issues.redhat.com/browse/WFLY-14701[WFLY-14701], https://issues.redhat.com/browse/WFLY-14872[WFLY-14872]).
-  - Select the 'Fix Version/s' and Priority (if appropriate).
-  - Link it as "blocks" to any open WFLY issues that are resolved/alleviated by the current Narayana release.
+* Create a new release version in the JBTM project's home page
+** In the home page of the JBTM project, open https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased[Releases] in the sidebar
+** Add the new release (e.g. `7.2.0.Final`) using the textboxes at the top of the page (e.g. `7.2.0.Final` with release date and a short description)
+* The `fixed version` field (e.g. `7.next`) should be adjusted to the just-released Narayana's version (e.g. `7.2.0.Final`)
+** Check which JBTMs are grouped with the current https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions[fixed versions] (e.g. `7.next`)
+** Using the following query:
++
+[source,sh]
+----
+project = JBTM AND fixVersion IN (7.next,7.later) AND status != Closed AND resolution != Unresolved
+----
++
+fetch all JBTMs that are part of the just-released Narayana's version
+** Go to top right corner to `Tools` and select `Bulk Change`
+** Check that the list of all JBTMs that should be included in the bulk action is correct and select all relevant JBTMs
++
+[NOTE]
+====
+Among these JBTMs there could be some issues tracker with a `Resolution` not equal to `Done`:
+
+* In case the `Resolution` is incorrect, fix it
+* In case the `Resolution` is correct (e.g. `won't fix` or `cannot reproduce`) but a PR linked to the issue tracker has been merged, do not worry: the issue/PR introduced something in Narayana's code base (e.g. a test, a comment, etc.) thus the issue tracker should be mentioned in the just-released Narayana's version
+====
+** Select `Edit Issues`
+** Modified the `Fixed Version` accordingly to your needs (usually, it is just a matter of replacing the `x.next` label with the version just released)
+* At last, close all JBTMs
+** Using the following query:
++
+[source,sh]
+----
+project = JBTM AND fixVersion IN (7.2.0.Final) AND status != Closed AND resolution != Unresolved
+----
++
+fetch all JBTMs that are part of the just-released Narayana's version
+** Go to top right corner to `Tools` and select `Bulk Change`
+** Select all relevant JBTMs
+** Transition all JBTMs to `Closed`
+* Eventually, release the new Narayana's version through the https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased[Releases] page
+* Once the new Narayana's version has been marked as released, copy the link of its `Release Notes` ()
+* Create a new https://issues.redhat.com[WildFly issue], which contains Narayana component upgrade
+** Past examples can be query:
+[source,sh]
+----
+project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
+----
+** Select the 'Fix Version/s' and Priority (if appropriate).
+** Link it as "blocks" to any open WFLY issues that are resolved/alleviated with the new Narayana release
 * As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deplyed to the server.
 * Using the mailing list `jbossts@jboss.org`, inform the community that a new release of Narayana is available
 
