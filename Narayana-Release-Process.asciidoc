@@ -140,9 +140,7 @@ project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
 * As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deplyed to the server.
 * Using the mailing list `jbossts@jboss.org`, inform the community that a new release of Narayana is available
 
-=== Post release actions for `main` branch
-
-This does not apply for ../wiki/Creating-a-maintenance-branch[maintenance branches].
+WARNING: The following steps do not apply to ../wiki/Creating-a-maintenance-branch[maintenance branches].
 
 * Check that the quickstarts work with the artifacts that have been deployed to Maven central and also obtain the performance numbers for the release for publishing
 * Verify that all jobs in the CI view passed (if they fail the release can be considered as finished just wisely decide)
