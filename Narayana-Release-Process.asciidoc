@@ -7,7 +7,7 @@
 This page provides all instructions to release Narayana from its `main` branch.
 
 NOTE: Older versions of Narayana have a slightly different release procedure; further info can be found at https://developer.jboss.org/docs/DOC-17433[developer.jboss.org]. Moreover, some info are reported here as well:
-
++
 * <<branch-release-main,Release main>>
 * <<branch-release-417,Release 4.17>>, branch https://github.com/jbosstm/narayana/tree/4.17[4.17]
 * <<branch-release-511,Release 5.11>>, branch https://github.com/jbosstm/narayana/tree/5.11[5.11]
