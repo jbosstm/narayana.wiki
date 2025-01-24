@@ -176,8 +176,9 @@ The Narayana team
 * Write a new message to Narayana google groups to inform the community that a new version of Narayana was released. An example is https://groups.google.com/g/narayana-users/c/3SMA1J-wsNo/m/CljPQW3hAAAJ[here]
 * Consider publishing a tweet at https://twitter.com/narayana_io/[narayana_io] like: _"Narayana https://t.co/Bhl82qsE3g released - find out more at https://t.co/BTTOC7lrCR #narayanaio"_
 
-* Update website:
-1. Build narayana and get the javadocs. Upload them under api folder in narayana.io
+==== Update website
+1. Build Narayana and get the javadocs
+* Move them to the `api` folder in narayana.io
 2. Build documentation and upload 'project' and 'product' folders in narayana.io.
 3. Update latest release version on the downloads page of the website : https://github.com/jbosstm/narayana.io/blob/develop/content/en/downloads/_index.md 
 4. Commit and push the updated website.io github project and then open a PR (e.g. https://github.com/jbosstm/narayana.io/pull/147 )
