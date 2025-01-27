@@ -141,6 +141,7 @@ project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
 WARNING: The following steps do not apply to ../wiki/Creating-a-maintenance-branch[maintenance branches].
 
 * Check that the quickstarts work with the artifacts that have been deployed to Maven central and also obtain the performance numbers for the release for publishing
+** This action can be achieved through the CI
 * Verify that all jobs in the CI view passed (if they fail the release can be considered as finished just wisely decide)
 * Email jbossts-announce@lists.jboss.org modifying this text:
 +
@@ -165,6 +166,7 @@ https:https://issues.redhat.com/secure/ReleaseNote.jspa?projectId=....
 Happy coding,
 The Narayana team
 ----
+** NOTE: If you don't immediately see the message in the archive, it is very likely that it needs to be approved
 * Write a new message to Narayana google groups to inform the community that a new version of Narayana was released. An example is https://groups.google.com/g/narayana-users/c/3SMA1J-wsNo/m/CljPQW3hAAAJ[here]
 * Consider publishing a tweet at https://twitter.com/narayana_io/[narayana_io] like: _"Narayana https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ released - find out more at https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ #narayanaio"_
 
