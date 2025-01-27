@@ -136,6 +136,12 @@ project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
 ----
 ** Select the 'Fix Version/s' and Priority (if appropriate).
 ** Link it as "blocks" to any open WFLY issues that are resolved/alleviated with the new Narayana release
+** Open PR for Wildfly
+** Add a description to Wildfly issue (e.g. https://issues.redhat.com/browse/WFLY-19470), for example:
+*** tag link
+*** diff link (github)
+*** and release notes link
+* A PR for Quarkus is automatically opened by the dependabot (checking the PR is good)
 * As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deplyed to the server.
 
 WARNING: The following steps do not apply to ../wiki/Creating-a-maintenance-branch[maintenance branches].
@@ -168,20 +174,17 @@ The Narayana team
 ----
 ** NOTE: If you don't immediately see the message in the archive, it is very likely that it needs to be approved
 * Send the same message to Narayana google group to inform the community that a new version of Narayana was released
+* Announce that ‘Narayana x.x.x.Final` is available on Zulip
 * Consider publishing a tweet at https://twitter.com/narayana_io/[narayana_io] like: _"Narayana https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ released - find out more at https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ #narayanaio"_
 
 ==== Update website
-1. Build Narayana and get the javadocs
-* Move them to the `api` folder in narayana.io
-2. Build documentation and upload 'project' and 'product' folders in narayana.io.
-3. Update latest release version on the downloads page of the website : https://github.com/jbosstm/narayana.io/blob/develop/content/en/downloads/_index.md 
-4. Commit and push the updated website.io github project and then open a PR (e.g. https://github.com/jbosstm/narayana.io/pull/147 )
+1. `cd $HOME/tmp && git clone git@github.com:$USER/narayana.io.git`
+1. `rm -rf $HOME/tmp/narayana.io/content/en/docs/api; cp -r $HOME/tmp/narayana/$VERSION/sources/narayana/narayana-full/target/site/apidocs $HOME/tmp/narayana.io/content/en/docs/api`
+`rm -rf $HOME/tmp/narayana.io/content/en/docs/project && rm -rf $HOME/tmp/narayana.io/content/en/docs/product; cp -r $HOME/tmp/narayana/$VERSION/sources/documentation/target/html/*  $HOME/tmp/narayana.io/content/en/docs/`
+1. Update the download page with the latest release version
+* (e.g. on macOS) `sed -i '' 's/7\.2\.0/7\.3\.0/g' "_index.md"`
+1. Commit and push the updated website to github and then open a PR
 * Upload artifacts from CI (see the guide https://github.com/jbosstm/artifacts): e.g https://github.com/jbosstm/artifacts/pull/28
-* Open PR for Wildfly: e.g. https://github.com/wildfly/wildfly/pull/18019 
-* Add description to Wildfly issue (e.g. https://issues.redhat.com/browse/WFLY-19470) : tag link, diff link (github) and release notes link
-* PR for Quarkus is usually opened by the dependabot (check the PR is good): e.g. https://github.com/quarkusio/quarkus/pull/41597 
-* announce ‘Narayana x.x.x.Final release is available’ on Zulip and announce mail list (with Release notes)
-
 
 [[branch-release-511]]
 == Release Narayana *5.11* branch
