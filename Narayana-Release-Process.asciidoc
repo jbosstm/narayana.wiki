@@ -167,7 +167,7 @@ Happy coding,
 The Narayana team
 ----
 ** NOTE: If you don't immediately see the message in the archive, it is very likely that it needs to be approved
-* Write a new message to Narayana google groups to inform the community that a new version of Narayana was released. An example is https://groups.google.com/g/narayana-users/c/3SMA1J-wsNo/m/CljPQW3hAAAJ[here]
+* Send the same message to Narayana google group to inform the community that a new version of Narayana was released
 * Consider publishing a tweet at https://twitter.com/narayana_io/[narayana_io] like: _"Narayana https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ released - find out more at https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ #narayanaio"_
 
 ==== Update website
