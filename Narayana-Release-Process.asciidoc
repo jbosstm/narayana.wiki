@@ -13,6 +13,7 @@ Older versions of Narayana have a slightly different release procedure; further 
 * <<branch-release-main,Release main>>
 * <<branch-release-511,Release 5.11>>, branch https://github.com/jbosstm/narayana/tree/5.11[5.11]
 * <<branch-release-60,Release 6.0>>, branch https://github.com/jbosstm/narayana/tree/6.0[6.0]
+* <<branch-release-71,Release 7.1>>, branch https://github.com/jbosstm/narayana/tree/7.1[7.1]
 ====
 
 == Intro
@@ -214,6 +215,24 @@ The 6.0 maintenance branch releases contain
 
 
 The 6.0 release omits
+
+* creating a PR with component upgrade to WildFly linking the WFLY issue
+* releasing the quickstarts (although a tag is required)
+* creating and uploading the LRA coordinator docker image
+* building and changing the content of the http://narayana.io website
+
+[[branch-release-71]]
+== Release Narayana *7.1* branch
+
+The prerequisites are the same as for <<branch-release-main, main branch>>. The post action consists only releasing the version in https://issues.redhat.com[jira] while placing the correct issues to the release.
+
+The 7.1 maintenance branch releases contain
+
+* release tag
+* although we do not release the quickstarts there is a requirement to tag the repo (with the same release tag used for the main repo maintenance branch)
+
+
+The 7.1 release omits
 
 * creating a PR with component upgrade to WildFly linking the WFLY issue
 * releasing the quickstarts (although a tag is required)
