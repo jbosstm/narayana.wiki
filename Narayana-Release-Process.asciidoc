@@ -89,12 +89,13 @@ Go to the directory where the Narayana repository is and run the script:
 
 === Post release actions
 
-* Create a new release version in the JBTM project's home page
-** In the home page of the JBTM project, open https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased[Releases] in the sidebar
-** Add the new release (e.g. `7.2.0.Final`) using the textboxes at the top of the page (e.g. `7.2.0.Final` with release date and a short description)
-* The `fixed version` field (e.g. `7.next`) should be adjusted to the just-released Narayana's version (e.g. `7.2.0.Final`)
-** Check which JBTMs are grouped with the current https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions[fixed versions] (e.g. `7.next`)
-** Using the following query:
+* [[JIRA]]JIRA
+** Create a new release version in the JBTM project's home page
+*** In the home page of the JBTM project, open https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased[Releases] in the sidebar
+*** Add the new release (e.g. `7.2.0.Final`) using the textboxes at the top of the page (e.g. `7.2.0.Final` with release date and a short description)
+** The `fixed version` field (e.g. `7.next`) should be adjusted to the just-released Narayana's version (e.g. `7.2.0.Final`)
+*** Check which JBTMs are grouped with the current https://issues.redhat.com/plugins/servlet/project-config/JBTM/versions[fixed versions] (e.g. `7.next`)
+*** Using the following query:
 +
 [source,sh]
 ----
@@ -102,8 +103,8 @@ project = JBTM AND fixVersion IN (7.next,7.later) AND status != Closed AND resol
 ----
 +
 fetch all JBTMs that are part of the just-released Narayana's version
-** Go to top right corner to `Tools` and select `Bulk Change`
-** Check that the list of all JBTMs that should be included in the bulk action is correct and select all relevant JBTMs
+*** Go to top right corner to `Tools` and select `Bulk Change`
+*** Check that the list of all JBTMs that should be included in the bulk action is correct and select all relevant JBTMs
 +
 [NOTE]
 ====
@@ -112,10 +113,10 @@ Among these JBTMs there could be some issues tracker with a `Resolution` not equ
 * In case the `Resolution` is incorrect, fix it
 * In case the `Resolution` is correct (e.g. `won't fix` or `cannot reproduce`) but a PR linked to the issue tracker has been merged, do not worry: the issue/PR introduced something in Narayana's code base (e.g. a test, a comment, etc.) thus the issue tracker should be mentioned in the just-released Narayana's version
 ====
-** Select `Edit Issues`
-** Modified the `Fixed Version` accordingly to your needs (usually, it is just a matter of replacing the `x.next` label with the version just released)
-* At last, close all JBTMs
-** Using the following query:
+*** Select `Edit Issues`
+*** Modified the `Fixed Version` accordingly to your needs (usually, it is just a matter of replacing the `x.next` label with the version just released)
+** At last, close all JBTMs
+*** Using the following query:
 +
 [source,sh]
 ----
@@ -123,10 +124,10 @@ project = JBTM AND fixVersion IN (7.2.0.Final) AND status != Closed AND resoluti
 ----
 +
 fetch all JBTMs that are part of the just-released Narayana's version
-** Go to top right corner to `Tools` and select `Bulk Change`
-** Select all relevant JBTMs
-** Transition all JBTMs to `Closed`
-* Eventually, release the new Narayana's version through the https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased[Releases] page
+*** Go to top right corner to `Tools` and select `Bulk Change`
+*** Select all relevant JBTMs
+*** Transition all JBTMs to `Closed`
+** Eventually, release the new Narayana's version through the https://issues.redhat.com/projects/JBTM?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased[Releases] page
 * Once the new Narayana's version has been marked as released, copy the link of its `Release Notes` (click on the desired version -> at the top of the page there is a link to "Release Notes")
 * Create a new https://issues.redhat.com[WildFly issue] to update the version of Narayana in WildFly
 ** Past examples can be query:
@@ -196,6 +197,7 @@ The  5.11 release contains
 
 * release tag
 * uploads artifacts to downloads (http://www.jboss.org/jbosstm/downloads/)
+* <<JIRA,JIRA version>> maintenance like in `Release of Narayana main branch`
 
 The 5.11 release omits
 
@@ -212,6 +214,7 @@ The 6.0 maintenance branch releases contain
 
 * release tag
 * although we do not release the quickstarts there is a requirement to tag the repo (with the same release tag used for the main repo maintenance branch)
+* <<JIRA,JIRA version>> maintenance like in `Release of Narayana main branch`
 
 
 The 6.0 release omits
@@ -230,6 +233,7 @@ The 7.1 maintenance branch releases contain
 
 * release tag
 * although we do not release the quickstarts there is a requirement to tag the repo (with the same release tag used for the main repo maintenance branch)
+* <<JIRA,JIRA version>> maintenance like in `Release of Narayana main branch`
 
 
 The 7.1 release omits
