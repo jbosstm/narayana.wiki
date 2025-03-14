@@ -138,7 +138,7 @@ project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
 ----
 ** Select the 'Fix Version/s' and Priority (if appropriate).
 ** Link it as "blocks" to any open WFLY issues that are resolved/alleviated with the new Narayana release
-** Open PR for Wildfly
+** Open PR for WildFly, when possible it is recommended to create a branch (with the name of the WFLY issue) from the jboss-as project (https://github.com/jbosstm/jboss-as) and open the PR against wildfly main. This is a more open and collaborative way as more than one collaborator can work on the PR.
 ** Add a description to Wildfly issue (e.g. https://issues.redhat.com/browse/WFLY-19470), for example:
 *** tag link
 *** diff link (github)
