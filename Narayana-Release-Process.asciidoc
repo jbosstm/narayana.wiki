@@ -57,6 +57,21 @@ project = JBTM AND priority = Blocker AND resolution = Unresolved
 </settings>
 ----
 ** `username` and `token` can be obtained through the https://developers.redhat.com/content-gateway/ui/administration/userToken.jsf[Red Hat's Token Generator] (the user should log in)
+* Ensure that Maven's `settings.xml` includes the following profile:
++
+[source,xml]
+----
+<settings>
+  <profiles>
+    <profile>
+      <id>release</id>
+      <gpg.useagent>true</gpg.useagent>
+      <gpg.keyname>...replace with your key's ID...</gpg.keyname>
+    </profile>
+  </profiles>
+</settings>
+----
+* Ensure that your `.bashrc` includes `export GPG_TTY=$(tty)`
 * The Narayana's code base directory where the release will take place should present a git repository with a `remote` named `upstream`
 ** When cloning the repository from scratch, run the following command
 +
