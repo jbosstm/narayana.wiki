@@ -56,7 +56,7 @@ project = JBTM AND priority = Blocker AND resolution = Unresolved
   </servers>
 </settings>
 ----
-** `username` and `token` can be obtained through the https://developers.redhat.com/content-gateway/ui/administration/userToken.jsf[Red Hat's Token Generator] (the user should log in)
+** `username` and `token` can be obtained through https://repository.jboss.org/nexus[Nexus].
 * Ensure that Maven's `settings.xml` includes the following profile:
 +
 [source,xml]
@@ -65,13 +65,21 @@ project = JBTM AND priority = Blocker AND resolution = Unresolved
   <profiles>
     <profile>
       <id>release</id>
-      <gpg.useagent>true</gpg.useagent>
-      <gpg.keyname>...replace with your key's ID...</gpg.keyname>
+      <activation>
+        <property>
+          <name>release</name>
+        </property>
+      </activation>
+      <properties>
+        <gpg.useagent>true</gpg.useagent>
+        <gpg.keyname>...replace with your key's ID...</gpg.keyname>
+      </properties>
     </profile>
   </profiles>
 </settings>
 ----
-* Ensure that your `.bashrc` includes `export GPG_TTY=$(tty)`
+* Ensure that your `.bashrc` includes `export GPG_TTY=$(tty)` (`.zshrc` for MacOS)
+** Execute `source ~/.bashrc` in the terminal you will use to run the release script (`source ~/.zshrc` for MacOS)
 * The Narayana's code base directory where the release will take place should present a git repository with a `remote` named `upstream`
 ** When cloning the repository from scratch, run the following command
 +
@@ -159,7 +167,7 @@ project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
 *** diff link (github)
 *** and release notes link
 * A PR for Quarkus is automatically opened by the dependabot (checking the PR is good)
-* As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deplyed to the server.
+* As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deployed to the server.
 
 WARNING: The following steps do not apply to ../wiki/Creating-a-maintenance-branch[maintenance branches].
 
