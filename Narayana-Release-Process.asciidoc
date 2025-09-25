@@ -122,7 +122,7 @@ Go to the directory where the Narayana repository is and run the script:
 *** The validation job is expected to succeed, as the validation for `narayana-staging` has already passed
 *** If that's the case, execute the following commands to complete the release
 **** `cd ~/tmp/tmp/narayana/7.3.0.Final/sources/narayana/scripts`
-**** `./post-release.sh
+**** `./post-release.sh`
 
 === Post release actions
 
