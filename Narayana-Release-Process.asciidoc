@@ -221,7 +221,7 @@ The Narayana team
 1. `cd $HOME/tmp && git clone git@github.com:$USER/narayana.io.git`
 1. `rm -rf $HOME/tmp/narayana.io/content/en/docs/project && rm -rf $HOME/tmp/narayana.io/content/en/docs/product; cp -r $HOME/tmp/narayana/\*/sources/narayana/docs/target/html/*  $HOME/tmp/narayana.io/content/en/docs/`
 1. Update the download page with the latest release version
-* (e.g. on macOS) `sed -i '' 's/7\.2\.0/7\.3\.0/g' "_index.md"`
+* `sed -i 's/7.3.0/7.3.1/g' _index.md`
 1. Commit and push the updated website to github and then open a PR
 * Upload artifacts from CI (see the guide https://github.com/jbosstm/artifacts): e.g https://github.com/jbosstm/artifacts/pull/28
 
