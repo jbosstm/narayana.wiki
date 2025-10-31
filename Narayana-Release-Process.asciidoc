@@ -37,7 +37,10 @@ The local environment where the release will take place has to satisfy several p
 project = JBTM AND priority = Blocker AND resolution = Unresolved
 ----
 ** In case there are blockers, discuss them with the team
-* Ensure the Narayana CI job runs successfully without any issue (the job includes a full run of the test suite, which also covers regression testing) 
+* Ensure the following CI jobs run successfully without any issue (the jobs include a full run of the test suite, which also covers regression testing) :
+  . narayana
+  . narayana-quickstarts
+  . narayana-AS_TESTS
 * Ensure that JDK17 or higher (`java -version`) is used
 * Ensure `$JAVA_HOME` is set up (it is needed for the idlj generation)
 * Ensure that the user running the release script has permissions to push Narayana's artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
