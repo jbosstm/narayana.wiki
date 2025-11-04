@@ -102,7 +102,10 @@ WARNING: Ensure you do not have or need a `~/tmp/narayana` before executing the 
 
 === Execute the release script
 
+WARNING: If running on MacOS, install the GNU version of `sed` and `find`
+
 Go to the directory where the Narayana repository is and run the script:
+
 
 [source,sh]
 ----
