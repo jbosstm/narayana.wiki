@@ -124,7 +124,7 @@ Go to the directory where the Narayana repository is and run the script:
 ** After the artifacts have been moved to the `narayana` repository, the validation job for that repository must be executed
 *** The validation job is expected to succeed, as the validation for `narayana-staging` has already passed
 *** If that's the case, execute the following commands to complete the release
-**** `cd ~/tmp/tmp/narayana/7.3.0.Final/sources/narayana/scripts`
+**** `cd ~/tmp/narayana/7.3.0.Final/sources/narayana/scripts`
 **** `./post-release.sh`
 
 === Post release actions
