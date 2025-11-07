@@ -1,0 +1,5 @@
+It is possible to deploy a SNAPSHOT version of the project using the maven-deploy-plugin to nexus (credentials needed)
+
+Please check the project version is a SNAPSHOT!
+
+Execute the following commands: `+./build.sh clean deploy -DskipTests -gs ~/.m2/settings.xml -Pcommunity -Drelease -Dskip.release=true+`
