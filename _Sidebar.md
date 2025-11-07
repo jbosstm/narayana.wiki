@@ -13,6 +13,9 @@ Installation guides
 * [Manu WFLY Quickstarts](../wiki/Manu-WildFly-Quickstarts-::-Step-by-Step)
 * [Tools release processing](../wiki/Tools-release-processing)
 
+Deployment guides
+* [SNAPSHOT deploy](../wiki/narayana-SNAPSHOT-deploy)
+
 Misc
 
 * [docker DB commands](../wiki/Starting-Database-with-Docker)
