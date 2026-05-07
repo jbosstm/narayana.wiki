@@ -40,7 +40,7 @@ project = JBTM AND priority = Blocker AND resolution = Unresolved
 * Ensure the following GitHub Daily jobs ran successfully without any real issue:
 ** Narayana https://github.com/jbosstm/narayana/actions/workflows/daily_job.yml[Daily Job]
 ** Quickstarts https://github.com/jbosstm/quickstart/actions/workflows/daily_job.yml[Daily Job]
-** _*NOTE*_: Daily Jobs must include a full test suite execution against the repository HEAD
+** *NOTE*: Daily Jobs must include a full test suite execution against the repository HEAD
 * Ensure that JDK17 or higher (`java -version`) is used
 * Ensure `$JAVA_HOME` is set up (it is needed for the idlj generation)
 * Ensure that the user running the release script has permissions to push Narayana's artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
