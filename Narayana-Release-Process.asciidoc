@@ -188,7 +188,6 @@ project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
 *** and release notes link
 ** NOTE: WildFly's dependabot will never suggest minor or major version upgrades.
 * A PR for Quarkus is automatically opened by the dependabot (checking the PR is good)
-* As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deployed to the server.
 
 WARNING: The following steps do not apply to ../wiki/Creating-a-maintenance-branch[maintenance branches].
 
@@ -222,6 +221,8 @@ The Narayana team
 * Consider publishing a tweet at https://twitter.com/narayana_io/[narayana_io] like: _"Narayana https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ released - find out more at https://lists.jboss.org/archives/list/jbossts-announce@lists.jboss.org/thread/6H4I5KPSPIW7LGGLPVS7K2D4D74Q74UH/ #narayanaio"_
 
 ==== Update website
+As part of the release process, a new version of the website https://narayana.io[https://narayana.io] should be published. The page will be built locally and then deployed to the server.
+
 1. `cd $HOME/tmp && git clone git@github.com:$USER/narayana.io.git`
 1. `rm -rf $HOME/tmp/narayana.io/content/en/docs/project && rm -rf $HOME/tmp/narayana.io/content/en/docs/product; cp -r $HOME/tmp/narayana/\*/sources/narayana/docs/target/html/*  $HOME/tmp/narayana.io/content/en/docs/`
 1. Update the download page with the latest release version
