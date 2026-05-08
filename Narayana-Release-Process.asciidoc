@@ -193,8 +193,6 @@ project = WFLY AND text~"Upgrade Narayana" ORDER BY created DESC
 WARNING: The following steps do not apply to ../wiki/Creating-a-maintenance-branch[maintenance branches].
 
 * Check that the quickstarts work with the artifacts that have been deployed to Maven central and also obtain the performance numbers for the release for publishing
-** This action can be achieved through the CI
-* Verify that all jobs in the CI view passed (if they fail the release can be considered as finished just wisely decide)
 * Email jbossts-announce@lists.jboss.org modifying this text:
 +
 [source,sh]
