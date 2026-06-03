@@ -1,5 +1,3 @@
-# Product-specific issues
-
 > [!NOTE]
 > This section is for the core team only!
 
