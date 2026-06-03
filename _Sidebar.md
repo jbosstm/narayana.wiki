@@ -15,7 +15,7 @@ Installation guides
 
 Deployment guides
 * [SNAPSHOT deploy](../wiki/narayana-SNAPSHOT-deploy)
-* [Product-specific issues](../wiki/product-specific issues)
+* [Internal Issues](../Internal-Issues)
 
 Misc
 
